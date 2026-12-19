@@ -1,0 +1,2295 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IaZ9iFcGQWU5MOMQdSzweMMuGWannmf9m4wd84SI26U=' 'sha256-HZFW2X7c6YkNnBEVzrUKPKaf3bCE2QAGoEBZuSxNznA=' 'sha256-I0cajc0tlR8ouwgmsPinO//eUVkLNc0zqeSM75qLT80=' 'sha256-yHmEiCZjyH+Cwn7g3DlgeEDtnJvJRXN/ZBDuE7ccunI='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Своя игра · Редактор паков</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxwYXRoIGZpbGw9IiM3OWVjYzIiIGQ9Ik01IDNoMzBhMyAzIDAgMCAxIDMgM3YyMWEzIDMgMCAwIDEtMyAzSDIxTDEwIDM4di04SDVhMyAzIDAgMCAxLTMtM1Y2YTMgMyAwIDAgMSAzLTNaIi8+CjxwYXRoIGZpbGw9IiMwYjFiMjAiIGQ9Ik0xOSA3Yy01IDAtOCAzLTggN2g1cTAtMyAzLTN0MyAyYzAgMy01IDItNSA3aDVjMC0yIDUtMiA1LTcgMC00LTMtNi04LTZabS0yIDE1aDV2NGgtNXoiLz4KPC9zdmc+">
+  <style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101219;--panel:#171a23;--soft:#212632;--line:#2c313f;--sub:#9fa8bd;--ink:#f3f5fb;--mint:#79ecc2;--mulberry:#b9a2ff;--gold:#ffce6c;--red:#ff917f;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+body,h1,h2,h3,p{margin:0}
+body{min-width:320px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:1px solid transparent;display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:550;min-height:38px;border-radius:9px;padding:8px 14px;transition:background .14s,color .14s,border-color .14s}
+button:hover{background:#ffffff0b}
+button:active{transition:none;filter:brightness(.91)}
+button:disabled{opacity:.34;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button svg{flex:none}
+[hidden]{display:none!important}
+h1,h2,h3,b,strong{line-height:1.2}
+h1{font-size:34px;letter-spacing:-.045em}h2{font-size:21px;letter-spacing:-.032em}h3{font-size:16px}
+small,p,time{color:var(--sub)}
+small{font-size:12px;line-height:1.45}
+.icon{display:inline-block;width:19px;height:19px;vertical-align:middle;flex-shrink:0}
+.primary{background:var(--mint);color:#08241c;font-weight:650}
+.primary:hover{background:#a1f7d8}
+.secondary{background:var(--soft);border-color:#353b4b}
+.secondary:hover{background:#2b3240;border-color:#485066}
+.bare{color:var(--sub);padding:7px 9px}
+.bare:hover,.link:hover{color:white}
+.square{padding:0;width:34px;min-height:34px;flex-shrink:0}
+.link{color:var(--mint);padding:3px 4px;min-height:26px;font-size:13px}
+.link svg{width:16px;height:16px}
+.danger,.danger-soft{color:var(--red);background:#ff917f10}.danger{background:#f29285;color:#40170e}
+#bar{height:74px;padding:0 clamp(20px,4.4vw,86px);background:#14171f;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:21px}
+.brand{font-size:19px;letter-spacing:-.04em;padding:0;gap:11px;white-space:nowrap}
+.brand img{width:34px;height:34px}.brand:hover{background:none;color:var(--mint)}
+.divide{width:1px;height:25px;background:#353a49;flex-shrink:0}
+.subbrand{font-weight:500;color:#bdc4d6;font-size:15px}
+.toolbar,.doc-title button,.organize,.editor-title,.modal-head,.modal-foot,.preview-foot,.board-heading,.board-foot,.draft-head,.library-head,.draft,.draft-title,.nav-item,.footnote,.eyebrow,.toggle-lang,.switch{display:flex;align-items:center}
+.toolbar{margin-left:auto;gap:5px}.toolbar .divide{margin:0 10px}.toolbar .primary{margin-left:7px}
+.lang{font-size:12px;letter-spacing:.03em}
+.library{max-width:1076px;padding:clamp(38px,7vh,90px) 32px 32px;margin:auto}
+.library-head,.board-heading,.board-foot,.preview-foot{justify-content:space-between;gap:16px}
+.library-head h1{font-size:40px}
+.library-head p{margin-top:9px}
+.library-head .primary{min-height:46px;padding:0 19px;font-size:15px;flex-shrink:0}
+.start-cards{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:34px}
+.start-cards>section{min-height:267px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-radius:20px;overflow:hidden;padding:32px}
+.start-cards .drop-open{text-align:center;background:#171b24;border:1.5px dashed #46536b;align-items:center}
+.drop-open .file-icon{width:53px;height:53px;border-radius:16px;display:grid;place-items:center;background:#203933;color:var(--mint);margin-bottom:17px}
+.file-icon .icon{width:27px;height:27px}
+.start-cards p{margin-top:7px;font-size:14px}
+.start-cards button{min-height:40px;margin-top:22px;padding:9px 18px;font-size:14px}
+.example{background:linear-gradient(112deg,#302964 0,#44368f 60%,#6856cd);box-shadow:inset 0 0 0 1px #ffffff18;isolation:isolate}
+.example img{position:absolute;height:auto;max-height:109%;width:54%;right:-2%;bottom:-1%;z-index:-1;pointer-events:none}
+.eyebrow{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.115em;gap:8px}
+.example .eyebrow{color:#e1dbff;margin-bottom:16px}
+.pip{width:7px;height:7px;background:var(--mint);border-radius:50%}
+.example h2{font-size:clamp(20px,2.1vw,26px);max-width:62%}
+.example p{color:#e5e0ff}.light{background:#ffffff;color:#241e4a;flex-direction:row-reverse}.light:hover{background:#e5dfff}
+.draft-head{margin:44px 0 16px;gap:10px}
+.count{border-radius:20px;background:#272b37;min-width:25px;line-height:23px;text-align:center;color:#bdc5d9;font-size:13px}
+.drafts{border:1px solid var(--line);background:#151820;border-radius:14px;overflow:hidden}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:154px;padding:24px}
+.empty svg{height:26px;width:26px;color:#8591a9;margin-bottom:12px}
+.empty p{margin-top:6px;font-size:14px}
+.draft{padding:7px 15px;gap:18px}.draft+.draft{border-top:1px solid var(--line)}
+.draft-title{flex:1;min-width:0;text-align:left;justify-content:start;padding:9px;gap:15px}
+.draft-title i{padding:11px;border-radius:11px;background:#302b48;color:#c4affe}
+.draft-title span,.draft-title b,.draft-title small{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.draft-title b{font-size:16px}.draft-title small{margin-top:4px;font-weight:400}
+time{font-size:13px}.footnote{justify-content:center;gap:8px;color:#8b96ae;font-size:13px;margin:26px 0}
+.footnote svg{width:16px}
+
+.editing #bar{height:68px;padding:0 22px;gap:18px}
+.editing #app{display:grid;grid-template-columns:clamp(182px,16vw,238px) minmax(0,1fr) clamp(325px,26vw,412px);height:calc(100dvh - 68px)}
+.doc-title{min-width:0}
+.doc-title button{font-size:16px;justify-content:flex-start;max-width:100%;padding:0 5px;color:var(--ink);height:25px;min-height:0}
+.doc-title b,.nav-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-title svg{color:var(--sub);width:15px}
+.doc-title small{display:block;margin-left:5px;font-size:11.5px}
+nav,aside{background:var(--panel);min-width:0;display:flex;flex-direction:column}
+nav{border-right:1px solid var(--line);padding:26px 13px 15px;overflow:auto;gap:5px}
+.section-title{display:flex;justify-content:space-between;padding:4px 11px 12px;color:var(--sub);font-size:12px;letter-spacing:.065em;text-transform:uppercase;font-weight:650}
+.nav-item{border-radius:8px;cursor:grab}
+.nav-item:hover,.toggle-lang,.switch{background:#ffffff08}
+.nav-item>button:first-child{min-width:0;flex:1;justify-content:start;padding:9px;min-height:46px;color:#c3cade;text-align:left;gap:10px}
+.nav-item>button:first-child:hover{background:none}
+.nav-item i{font-style:normal;flex:none;width:24px;color:var(--sub);font-weight:550;font-size:13px;font-variant-numeric:tabular-nums}
+.nav-item .square{width:26px;margin-right:3px}
+.nav-item.active{background:#203933}
+.nav-item.active button,.nav-item.active i{color:var(--mint)}
+.add-round{justify-content:start;gap:12px;padding:8px 12px;min-height:42px}
+.nav-foot{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.nav-foot button{justify-content:start;gap:11px;white-space:nowrap}
+.work{display:flex;flex-direction:column;min-width:0;min-height:0}
+.board-heading{padding:27px clamp(15px,2vw,34px) 25px}
+.board-heading h1{font-size:26px;font-weight:650;line-height:1.15;display:flex;align-items:center;margin-top:3px;gap:8px;overflow-wrap:anywhere;max-height:92px;overflow:auto}
+.board-heading>div{min-width:0}
+.board-heading .secondary{flex-shrink:0}
+.board-heading h1 svg{width:16px;height:16px}
+.board-heading .eyebrow{color:var(--mint)}
+.scroller{overflow:auto;flex:1;scrollbar-color:#353b4c transparent}
+.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(126px,1fr));padding:0 clamp(15px,2vw,34px) 26px;gap:11px;width:max-content;min-width:100%;width:100%}
+.theme{display:flex;flex-direction:column;gap:10px;max-width:400px;min-width:0}
+.theme-head{border-radius:10px;background:#282c3a;display:flex;align-items:center;min-height:64px;border:1px solid #33394b}
+.theme-head button:first-child{padding:0 0 0 13px;flex:1;justify-content:start;font-size:14px;font-weight:650;line-height:1.28;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;cursor:grab}
+.theme-head button:first-child:hover{background:none;color:var(--mint)}
+.theme-head .square{width:29px;margin:0 3px}
+.theme-head .icon{width:16px}
+.tile{display:flex;flex-direction:column;gap:6px;align-items:flex-start;justify-content:flex-start;background:#19263c;border:1px solid #273951;border-radius:11px;text-align:left;padding:13px;position:relative;min-width:0;min-height:clamp(94px,12.5vh,123px);transition:background .12s}
+.tile b{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--gold);letter-spacing:-.03em}
+.tile-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:13px;font-weight:400;line-height:1.35;color:#c0cce2}
+.tile:hover{background:#203451;border-color:#46608a}
+.tile.selected{background:#163334;border-color:var(--mint);box-shadow:inset 0 0 0 .5px var(--mint)}
+.tile.selected b,.tile.selected .tile-text{color:#bcf4df}
+.tags{position:absolute;top:15px;right:11px;display:flex;justify-content:end;align-items:center;gap:4px;color:#aaa9f4}
+.tags svg{width:15px;height:15px}
+.tile.selected .tags{color:var(--mint)}
+.tile.invalid:after{content:'';position:absolute;top:6px;right:7px;width:6px;height:6px;background:var(--red);border-radius:50%}
+.tile:has(.tags :nth-child(2)) b{font-size:18px}
+.tile:has(.tags :nth-child(2)) .tags{gap:2px;right:8px}
+.tile:has(.tags :nth-child(2)) .tags svg{width:13px;height:13px}
+.over{box-shadow:inset 0 0 0 2px var(--mint)!important;background:#1f433e!important}
+.addQ,.attach{border:1px dashed #3c4355;color:var(--sub);font-weight:500;min-height:44px;font-size:13px}
+.addQ:hover,.attach:hover{border-color:var(--mint);color:var(--mint)}
+.addQ .icon{width:16px}
+.picture-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;border-top:1px solid var(--line);padding:12px 22px;background:#151922}
+#picture-usage{flex:1 1 202px}
+.picture-tools button{font-size:13px;min-height:34px;padding:6px 11px}
+.picture-tools .icon{width:16px;height:16px}
+.picture-meter{--fill:var(--mint);display:grid;gap:7px;font-size:13px;font-variant-numeric:tabular-nums}
+.picture-meter>div{display:flex;align-items:center;gap:7px}
+.picture-meter b{font-weight:550}
+.picture-meter span{margin-left:auto;color:var(--sub)}
+.picture-meter.over-limit{--fill:var(--red)}
+.picture-meter.over-limit span,.picture-meter .icon{color:var(--fill)}
+.picture-meter progress{appearance:none;width:100%;height:5px;border:0;border-radius:4px;overflow:hidden;background:var(--line)}
+.picture-meter progress::-webkit-progress-bar{background:var(--line)}
+.picture-meter progress::-webkit-progress-value{background:var(--fill);border-radius:4px}
+.picture-meter progress::-moz-progress-bar{background:var(--fill);border-radius:4px}
+.board-foot{padding:12px 20px;min-height:56px;border-top:1px solid var(--line);color:var(--sub);font-size:12px;gap:10px}
+#health{color:var(--mint);min-height:30px;font-size:13px;white-space:nowrap;padding:4px}
+#health .icon{width:17px}
+#health.bad{color:var(--red)}#health.caution,.warning{color:var(--gold)}
+#stats{text-align:right}
+aside{border-left:1px solid var(--line);min-height:0}
+.editor-title{padding:22px 18px 18px;gap:10px;border-bottom:1px solid var(--line)}
+.editor-title h2{flex:1;font-size:18px}
+.toggle-lang,.switch{border-radius:9px;border:1px solid #363b49;padding:3px;gap:2px}
+.toggle-lang button,.switch button{min-height:26px;font-size:12px;padding:4px 8px;color:var(--sub);border-radius:6px}
+.toggle-lang button.active,.switch button.active{background:#384054;color:white}
+.props,.modal-body,.answers,.secret-fields{display:flex;flex-direction:column;gap:18px}
+.props{padding:20px;overflow:auto;scrollbar-width:thin}
+label{display:flex;flex-direction:column;gap:7px;color:#bdc6da;font-size:13px;font-weight:500;min-width:0;overflow-wrap:anywhere}
+label small{font-weight:400}
+input,textarea,select{background:#10141d;border:1px solid #333949;border-radius:8px;padding:10px 12px;width:100%;min-width:0;color:var(--ink);font-weight:400;box-shadow:none;font-size:14px;min-height:41px;line-height:1.45}
+input::placeholder,textarea::placeholder{color:#7c879e}
+input:hover,textarea:hover,select:hover{border-color:#515a72}
+input:focus,textarea:focus,select:focus{border-color:var(--mint);outline:none;box-shadow:0 0 0 2px #79ecc212}
+textarea{resize:vertical;min-height:60px}
+select{cursor:pointer}
+.toggle{flex-direction:row;align-items:center;cursor:pointer}
+.toggle input{width:16px;height:16px;min-height:0;accent-color:var(--mint)}
+.row,.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row.wide{grid-template-columns:1.8fr 1fr}.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio input{padding:9px 5px}
+.secret-fields{border:1px solid #39374d;background:#222133;border-radius:10px;padding:12px;gap:11px}
+.answers{gap:9px}.answer{display:flex;align-items:center;gap:5px}.answer label{flex:1}.answer button{margin-top:20px}
+.answers button.link{align-self:start}
+.files{display:flex;flex-direction:column;gap:9px}.file>div{display:flex;align-items:center;justify-content:space-between}
+.file small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90%}
+.attachment{width:100%;object-fit:contain;display:block;margin:auto;border-radius:10px;max-height:185px}
+audio.attachment{height:40px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid #363b49;border-radius:18px;width:min(470px,94vw);padding:0;max-height:92dvh;box-shadow:0 24px 70px #0006}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
+.wide-modal{width:min(730px,95vw)}
+.modal-body{overflow:auto;padding:21px 24px;min-height:0;overscroll-behavior:contain}
+.modal-head,.modal-foot{justify-content:space-between;padding:16px 21px;gap:12px;border-bottom:1px solid var(--line)}
+.modal-foot{justify-content:end;border-top:1px solid var(--line);border-bottom:0}
+.modal-body p,.modal-body h3,.modal-body button,.modal-body small{overflow-wrap:anywhere;white-space:pre-wrap}
+.modal-body .warning{font-size:14px}
+.fast-summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:11px;padding:16px;border-radius:11px;background:#1a302d;color:var(--mint)}
+.fast-summary progress,.fast-summary p{grid-column:1/-1;width:100%}
+.fast-summary progress{height:6px;accent-color:var(--mint)}
+.fast-summary p{font-size:14px;color:var(--ink)}
+.more-issues summary{cursor:pointer;color:var(--gold);font-size:14px}
+.more-issues summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.more-issues>*+*{margin-top:12px}
+#modal-error:empty{display:none}
+#modal-error:not(:empty){font-size:14px;color:var(--red);margin-top:12px}
+.organize{gap:7px;flex-wrap:wrap}.organize .danger-soft{margin-left:auto}
+.issue,.valid{display:flex;gap:12px;align-items:center;width:100%;text-align:left;color:var(--red);border-radius:10px;background:#ff917f08;padding:12px}
+.issue span{flex:1}.issue small{display:block;margin-bottom:4px}.valid{color:var(--mint);background:#79ecc20b}
+.help h3{margin-bottom:7px}.help p{font-size:14px;line-height:1.55}.help p:not(:last-child){margin-bottom:21px}
+.switch{align-self:center}.switch button{padding:7px 14px;font-size:14px}
+.stage{display:flex;flex-direction:column;gap:17px;min-height:265px;padding:23px;background:#142343;border-radius:11px;border:1px solid #224365;text-align:center}
+.stage strong{color:var(--gold);border-bottom:1px solid #facc6e75;padding-bottom:14px;overflow-wrap:anywhere}
+.clue{flex:1;display:grid;align-items:center;justify-content:center;gap:19px}
+.clue.illustrated{grid-template-columns:1fr 38%}.clue p{color:white;font-size:21px}.stage audio{max-width:360px}.stage-note{color:#88b9d1;font-size:13px}
+.solution{padding:15px;border-radius:10px;background:#203933;color:var(--mint);display:grid;gap:7px}.solution p{color:#f3fff9}
+#toast,#busy{position:fixed;z-index:20}
+#toast{bottom:24px;left:50%;transform:translate(-50%,20px);padding:12px 20px;background:#333c52;border-radius:11px;box-shadow:0 10px 35px #0004;visibility:hidden;max-width:92vw;width:max-content;pointer-events:none;opacity:0;transition:.18s}
+#toast.visible{visibility:visible;opacity:1;transform:translate(-50%,0)}
+#busy{inset:0;background:#080b14af;display:grid;place-items:center}
+#busy div{background:#1b222e;border:1px solid #303748;display:flex;align-items:center;gap:14px;padding:19px 24px;border-radius:12px}
+#busy i{border-radius:50%;width:22px;height:22px;border:2px solid #424e5b;border-top-color:var(--mint);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (min-width:1600px){.hero{max-width:1180px}.props{padding:24px}.tile{padding:16px}.tile-text{font-size:14px}.tile b{font-size:24px}}
+@media (max-width:1150px){
+  .editing .brand b{display:none}.editing #app{grid-template-columns:166px minmax(0,1fr) 321px}
+  .editing #bar{gap:12px;padding:0 15px}
+  .toolbar .divide{margin:0 5px}
+  nav{padding:19px 9px}.nav-foot button{font-size:13px}
+  .board-foot{padding:11px 15px;flex-wrap:wrap}
+  .props{padding:17px}
+}
+@media (max-width:990px){
+  .editing .toolbar .compact span{display:none}.editing .toolbar .compact{padding:9px}
+  .editing .toolbar [data-action="export"] span{display:inline}
+  .editing #app{grid-template-columns:minmax(0,1fr) 338px;grid-template-rows:auto minmax(0,1fr)}
+  nav{flex-direction:row;align-items:center;gap:8px;grid-column:span 2;border-bottom:1px solid var(--line);border-right:none;padding:9px 16px}
+  nav .section-title,.nav-foot{display:none}
+  .nav-item{flex-shrink:0;max-width:200px}
+  .nav-item>button:first-child{min-height:36px;font-size:13px;padding:6px;gap:5px}
+  .add-round{min-height:36px;padding:5px;gap:5px}
+  .library{padding:36px 22px}.start-cards{grid-template-columns:1fr 1.15fr;gap:16px}
+  .example img{width:53%;right:-6%}
+  .start-cards>section{padding:23px}
+}
+@media (max-width:819px){
+  .editing #app{display:flex;flex-direction:column;height:auto}
+  .editing #bar{position:sticky;top:0;z-index:5;height:60px}
+  .toolbar{gap:1px}.toolbar .divide{display:none}
+  .editing .doc-title{flex:1}
+  .editing .lang{font-size:11px;gap:4px;padding:4px}
+  .editing .lang .icon{display:none}
+  .work{height:60dvh;min-height:424px}
+  .picture-tools{padding:10px 15px}
+  .picture-tools button{flex-grow:1}
+  .board-heading{padding:16px}.board-heading h1{font-size:22px}
+  .board-foot{min-height:40px;padding:6px 14px}
+  aside{border:0;border-top:1px solid var(--line);scroll-margin-top:60px}
+  .editor-title{padding:16px}
+  .props{padding:16px 18px 38px;overflow:visible}
+  .props textarea{min-height:50px}
+  .file .attachment{max-width:420px}
+  .start-cards{grid-template-columns:1fr}
+  .example img{right:1%;width:48%}
+  .start-cards>section{min-height:240px;padding:24px}
+  .example h2{font-size:24px}
+  .library-head{align-items:flex-start}.library-head p{font-size:14px}
+  .library-head h1{font-size:31px}
+}
+@media (max-width:580px){
+  .editing .toolbar [data-action="export"] span{display:none}
+  #bar{height:61px;gap:8px;padding:0 13px}.brand{font-size:17px}.brand img{width:29px;height:29px}
+  .divide,.subbrand,.editing [data-action="help"],#save-state{display:none}
+  .editing #bar{padding:0 9px;gap:6px}
+  .doc-title button{font-size:14px;gap:3px}
+  .toolbar .primary{margin-left:4px}
+  .toolbar .square{width:29px}
+  .editing .toolbar .compact{padding:7px;margin-left:4px}
+  #stats{font-size:11px}.board-foot{gap:4px}
+  .library{padding:30px 15px}.library-head{align-items:center}
+  .library-head h1{font-size:27px}
+  .library-head .primary{font-size:14px;min-height:40px;padding:0 12px}
+  .library-head p,.draft time{display:none}.start-cards{margin-top:22px}
+  .example h2{font-size:21px}.start-cards p{font-size:13px}.example img{width:52%;right:-4%}
+  .draft-head{margin:30px 0 16px}.footnote{align-items:flex-start}
+  .modal-body{padding:16px}.modal-head,.modal-foot{padding:13px}
+  .modal-body .row{grid-template-columns:1fr}.clue.illustrated{grid-template-columns:1fr}
+  .modal-head h2{font-size:18px}.stage{padding:14px}.clue p{font-size:18px}
+  .modal-foot{gap:6px}.modal-foot button{padding-inline:9px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+  
+  
+  
+  
+</head>
+<body>
+  <header id="bar"></header>
+  <main id="app"><noscript>Включите JavaScript в браузере. Enable JavaScript in your browser.</noscript></main>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <input hidden id="open" type="file" accept=".siq,.vrc.zip">
+  <input hidden id="image" type="file" accept="image/*">
+  <input hidden id="audio" type="file" accept="audio/*,.wav,.ogg,.mp3,.m4a,.flac">
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="busy" hidden role="status"><div><i></i><span></span></div></div>
+<script>// In-browser SIQ import and .vrc.zip editing. No external resources or extraction to disk.
+(() => {
+  'use strict';
+  const MiB = 1024 * 1024;
+  const pictureBudget = 64 * MiB;
+  const enc = new TextEncoder();
+  const utf8 = new TextDecoder('utf-8', { fatal: true });
+  const language = () => document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'ru';
+  const msg = (ru, en) => language() === 'en' ? en : ru;
+  const fail = (ru, en) => { throw new Error(msg(ru, en)); };
+  const invalid = () => fail('Повреждённая структура архива.', 'Invalid archive structure.');
+  const unsupported = () => fail('Откройте .siq или .vrc.zip. Проверьте расширение и содержимое файла.',
+    'Open a .siq or .vrc.zip file. Check the file extension and contents.');
+  const limit = () => fail(
+    'Лимиты ZIP — 128 записей, 16 МиБ на файл, 32 МиБ в архиве и 64 МиБ после распаковки.',
+    'ZIP limits are 128 entries, 16 MiB per file, 32 MiB compressed and 64 MiB expanded.'
+  );
+  const bytesOf = async blob => new Uint8Array(await blob.arrayBuffer());
+  const viewOf = bytes => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const readText = bytes => {
+    try { return utf8.decode(bytes); }
+    catch { fail('Требуется кодировка UTF-8.', 'Expected UTF-8.'); }
+  };
+  const crcTable = Uint32Array.from({ length: 256 }, (_, value) => {
+    for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
+    return value;
+  });
+  function crc32(bytes) {
+    let crc = -1;
+    for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 255];
+    return (crc ^ -1) >>> 0;
+  }
+
+  // OPC escaping is applied exactly once. A plus sign in a filename is literal.
+  function unescapePath(name) {
+    try { return name.replace(/(?:%[0-9a-f]{2})+/gi, decodeURIComponent); }
+    catch { fail('Неверное имя в кодировке OPC.', 'Invalid OPC filename.'); }
+  }
+  function checkPath(name, directory = false) {
+    const unsafe = path => /[\\:\x00-\x1f\x7f\ufffd]/.test(path) ||
+      path.split('/').some(part => !part || part === '.' || part === '..');
+    const file = directory && name.endsWith('/') ? name.slice(0, -1) : name;
+    if (!name || name !== name.trim() || enc.encode(name).length > 240 ||
+        unsafe(file) || unsafe(unescapePath(file))) {
+      fail('Недопустимый путь в архиве (до 240 байт UTF-8).', 'Unsafe ZIP path or name over 240 UTF-8 bytes.');
+    }
+  }
+
+  async function inflate(data, size) {
+    let stream;
+    try { stream = new DecompressionStream('deflate-raw'); }
+    catch { fail('Для ZIP требуется современный браузер с Deflate.', 'Use a modern browser with raw Deflate support.'); }
+    const reader = new Blob([data]).stream().pipeThrough(stream).getReader();
+    const result = new Uint8Array(size);
+    let pos = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value.length > size - pos) {
+          await reader.cancel();
+          invalid();
+        }
+        result.set(value, pos);
+        pos += value.length;
+      }
+    } catch { invalid(); }
+    if (pos !== size) invalid();
+    return result;
+  }
+
+  // Inspect the entire ZIP32 directory before allocating any output buffers.
+  async function unzip(file, fromSiq) {
+    if (file.size > 32 * MiB) limit();
+    const data = await bytesOf(file);
+    const view = viewOf(data);
+    const u16 = at => view.getUint16(at, true);
+    const u32 = at => view.getUint32(at, true);
+    let end = data.length - 22;
+    while (end >= Math.max(0, data.length - 65557) &&
+           (u32(end) !== 0x06054b50 || end + 22 + u16(end + 20) !== data.length)) end--;
+    if (end < Math.max(0, data.length - 65557)) invalid();
+    const count = u16(end + 10), start = u32(end + 16);
+    if (count < 1 || count > 128) limit();
+    if (u16(end + 4) || u16(end + 6) || u16(end + 8) !== count || start + u32(end + 12) !== end) invalid();
+    const entries = new Map();
+    let total = 0, pos = start, expectedOffset = 0;
+    for (let i = 0; i < count; i++) {
+      if (pos + 46 > end || u32(pos) !== 0x02014b50) invalid();
+      const flags = u16(pos + 8), method = u16(pos + 10), crc = u32(pos + 16);
+      const packed = u32(pos + 20), size = u32(pos + 24), n = u16(pos + 28);
+      const local = u32(pos + 42), next = pos + 46 + n + u16(pos + 30) + u16(pos + 32);
+      if (flags & ~0x080e || ![0, 8].includes(method) || u16(pos + 34) ||
+          (u16(pos + 40) & 0xf000) === 0xa000) {
+        fail('Нужен ZIP32 без пароля и ссылок, Store или Deflate.', 'Use unencrypted Store or Deflate ZIP32 without symlinks.');
+      }
+      total += size;
+      if (size > 16 * MiB || total > 64 * MiB) limit();
+      if (!n || n > 240 || next > end || local + 30 > start || u32(local) !== 0x04034b50 ||
+          flags !== u16(local + 6) || method !== u16(local + 8) || n !== u16(local + 26)) invalid();
+      const offset = local + 30 + n + u16(local + 28);
+      if (offset + packed > start || (!method && packed !== size)) invalid();
+      if (!(flags & 8) && (crc !== u32(local + 14) || packed !== u32(local + 18) || size !== u32(local + 22))) invalid();
+      const nameBytes = data.subarray(pos + 46, pos + 46 + n);
+      if (nameBytes.some((b, j) => data[local + 30 + j] !== b)) invalid();
+      const name = readText(nameBytes);
+      checkPath(name, true);
+      // Match the world's canonical Store layout. Reject renamed archives
+      // before allocating media, including SIQ files disguised as .vrc.zip.
+      if (!fromSiq) {
+        if (count < 2 || (i === 0 && name !== fastName) || (i === 1 && name !== 'pack.json')) unsupported();
+        if (flags !== 0x800 || method !== 0 || !size || local !== expectedOffset ||
+            (i === 0 && size > 8192) || (i === 1 && size > MiB) ||
+            (i > 1 && !name.endsWith('.raw') && !/\.wav$/i.test(name))) invalid();
+        expectedOffset = offset + size;
+      }
+      if (entries.has(name) || (name.endsWith('/') && size)) invalid();
+      for (const entry of entries.values()) {
+        if (local < entry.end && entry.local < offset + packed) invalid();
+      }
+      entries.set(name, { local, offset, end: offset + packed, size, method, crc });
+      pos = next;
+    }
+    if (pos !== end) invalid();
+    if (fromSiq && (!entries.has('content.xml') || entries.has('pack.json') || entries.has(fastName))) unsupported();
+    if (!fromSiq && expectedOffset !== start) invalid();
+    const files = new Map();
+    for (const [name, entry] of entries) {
+      const compressed = data.subarray(entry.offset, entry.end);
+      const raw = entry.method ? await inflate(compressed, entry.size) : compressed;
+      if (crc32(raw) !== entry.crc) fail('Ошибка CRC файла ' + name, 'CRC mismatch in ' + name);
+      if (!name.endsWith('/')) files.set(name, new Blob([raw]));
+    }
+    return files;
+  }
+
+  function header(name, crc, size, offset) {
+    const central = offset !== undefined;
+    const bytes = new Uint8Array((central ? 46 : 30) + name.length);
+    const out = viewOf(bytes);
+    const base = central ? 6 : 4;
+    out.setUint32(0, central ? 0x02014b50 : 0x04034b50, true);
+    if (central) {
+      out.setUint16(4, 20, true);
+      out.setUint32(42, offset, true);
+    }
+    out.setUint16(base, 20, true);
+    out.setUint16(base + 2, 0x800, true); // UTF-8
+    out.setUint16(base + 8, 33, true); // Fixed DOS date, 1980-01-01
+    out.setUint32(base + 10, crc, true);
+    out.setUint32(base + 14, size, true); // Store, compressed size equals original
+    out.setUint32(base + 18, size, true);
+    out.setUint16(base + 22, name.length, true);
+    bytes.set(name, bytes.length - name.length);
+    return bytes;
+  }
+
+  async function zip(files) {
+    const parts = [], directory = [];
+    let offset = 0, total = 0;
+    if (files.size > 128) limit();
+    for (const [path, file] of files) {
+      checkPath(path);
+      total += file.size;
+      if (total > 64 * MiB || file.size > 16 * MiB) limit();
+      const name = enc.encode(path), crc = crc32(await bytesOf(file));
+      const local = header(name, crc, file.size);
+      directory.push(header(name, crc, file.size, offset));
+      parts.push(local, file);
+      offset += local.length + file.size;
+      if (offset > 32 * MiB) limit();
+    }
+    const tail = new DataView(new ArrayBuffer(22));
+    tail.setUint32(0, 0x06054b50, true);
+    tail.setUint16(8, files.size, true);
+    tail.setUint16(10, files.size, true);
+    tail.setUint32(12, directory.reduce((sum, d) => sum + d.length, 0), true);
+    tail.setUint32(16, offset, true);
+    const result = new Blob([...parts, ...directory, tail], { type: 'application/zip' });
+    if (result.size > 32 * MiB) limit();
+    return result;
+  }
+
+  const four = (data, pos) => String.fromCharCode(...data.subarray(pos, pos + 4));
+  const prepared = new WeakMap(); // Immutable Blobs are safe to reuse across edits.
+  const badPicture = () => fail('Не удалось прочитать изображение.', 'Could not decode the picture.');
+  const tooLong = () => fail('Запись длиннее 60 секунд.', 'Audio exceeds 60 seconds.');
+  const fits = (w, h) => w > 0 && h > 0 && w <= 2048 && h <= 2048 && w * h <= 1048576;
+
+  // Inspect source dimensions and estimate working memory for local previews.
+  function pngInfo(data, v) {
+    if (data.length < 45 || v.getUint32(4) !== 0x0d0a1a0a || v.getUint32(8) !== 13 ||
+        four(data, 12) !== 'IHDR') badPicture();
+    const w = v.getUint32(16), h = v.getUint32(20), depth = data[24], color = data[25];
+    const channels = [1, 0, 3, 1, 2, 0, 4][color];
+    let ok = fits(w, h) && channels && !data[26] && !data[27] && !data[28] &&
+      (depth === 8 || (channels === 1 && [1, 2, 4].includes(depth)));
+    let packed = 0, chunks = 0, ended = false;
+    for (let at = 8; at + 12 <= data.length;) {
+      const size = v.getUint32(at), end = at + 8 + size, tag = four(data, at + 4);
+      if (end + 4 > data.length || crc32(data.subarray(at + 4, end)) !== v.getUint32(end)) badPicture();
+      if (tag === 'IDAT') { packed += size; chunks++; }
+      if (tag === 'acTL' || tag === 'eXIf') ok = false;
+      if (tag === 'IEND') { ended = !size && end + 4 === data.length; break; }
+      at = end + 4;
+    }
+    if (!ended || !packed) badPicture();
+    const rows = (1 + Math.ceil(w * channels * depth / 8)) * h;
+    return { w, h, ok, extension: 'png', work: rows + 12 * w * h + 65536 + (chunks > 1 ? packed : 0) };
+  }
+
+  function jpegInfo(data, v) {
+    let exif = false;
+    for (let pos = 2; pos + 4 <= data.length;) {
+      if (data[pos++] !== 0xff) break;
+      while (data[pos] === 0xff) pos++;
+      const tag = data[pos++];
+      if (pos + 2 > data.length || tag === 0xda) break;
+      const n = v.getUint16(pos);
+      if (n < 2 || pos + n > data.length) break;
+      if (tag === 0xe1 && four(data, pos + 2) === 'Exif') exif = true;
+      if ([0xc0, 0xc1, 0xc2].includes(tag) && n >= 8) {
+        const w = v.getUint16(pos + 5), h = v.getUint16(pos + 3), channels = data[pos + 7];
+        if (n !== 8 + channels * 3) break;
+        let sx = 0, sy = 0, blocks = 0;
+        for (let i = 0; i < channels; i++) {
+          const sample = data[pos + 9 + i * 3], x = sample >> 4, y = sample & 15;
+          if (!x || !y || x > 4 || y > 4) badPicture();
+          sx = Math.max(sx, x);
+          sy = Math.max(sy, y);
+          blocks += x * y;
+        }
+        const mcu = Math.ceil(w / (sx * 8)) * Math.ceil(h / (sy * 8));
+        const ok = fits(w, h) && !exif && tag !== 0xc1 && data[pos + 2] === 8 &&
+          [1, 3].includes(channels) && blocks <= 10;
+        return { w, h, ok, extension: 'jpg', work: mcu * blocks * 320 + w * h * 12 + 65536 };
+      }
+      pos += n;
+    }
+    badPicture();
+  }
+
+  function pictureInfo(bytes) {
+    if (bytes.length < 12) badPicture();
+    const v = viewOf(bytes);
+    if (v.getUint32(0) === 0x89504e47) return pngInfo(bytes, v);
+    if (v.getUint16(0) === 0xffd8) return jpegInfo(bytes, v);
+    if (four(bytes, 0) === 'GIF8') return { w: v.getUint16(6, true), h: v.getUint16(8, true) };
+    if (bytes.length >= 26 && v.getUint16(0) === 0x424d) {
+      return { w: v.getUint32(18, true), h: Math.abs(v.getInt32(22, true)) };
+    }
+    if (four(bytes, 0) === 'RIFF' && four(bytes, 8) === 'WEBP') return {};
+    if (four(bytes, 4) === 'ftyp' && ['avif', 'avis'].includes(four(bytes, 8))) return {};
+    // Never pass vector documents, HTML or external references to a renderer.
+    fail('Выберите JPG, PNG, GIF, WebP, BMP или AVIF.', 'Choose JPG, PNG, GIF, WebP, BMP or AVIF.');
+  }
+
+  async function resample(image, extension, maxPixels) {
+    const {width: w, height: h} = image;
+    const scale = Math.min(1, 2048 / w, 2048 / h, Math.sqrt(maxPixels / (w * h)));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.floor(w * scale));
+    canvas.height = Math.max(1, Math.floor(h * scale));
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const mime = extension === 'jpg' ? 'image/jpeg' : 'image/png';
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, 0.9));
+    canvas.width = canvas.height = 0;
+    if (!blob || blob.type !== mime) badPicture();
+    const output = pictureInfo(await bytesOf(blob));
+    if (!output.ok) badPicture();
+    return { ...output, blob, converted: true };
+  }
+
+  async function picture(file, bytes) {
+    const info = pictureInfo(bytes);
+    if (info.w * info.h > 64 * 1048576) {
+      fail('Уменьшите исходное изображение до 64 Мп.', 'Reduce the source picture to 64 megapixels.');
+    }
+    let image;
+    try { image = await createImageBitmap(new Blob([file])); }
+    catch { badPicture(); }
+    try {
+      const w = image.width, h = image.height;
+      if (info.ok && w === info.w && h === info.h) {
+        const mime = info.extension === 'png' ? 'image/png' : 'image/jpeg';
+        return { ...info, blob: file.slice(0, file.size, mime) };
+      }
+      return await resample(image, info.extension, 1048576);
+    } finally { image.close(); }
+  }
+
+  function compatibleWav(bytes) {
+    const view = viewOf(bytes);
+    if (bytes.length < 44 || four(bytes, 0) !== 'RIFF' || four(bytes, 8) !== 'WAVE' ||
+        view.getUint32(4, true) !== bytes.length - 8) return false;
+    let rate, align, count, supported = false;
+    for (let pos = 12; pos + 8 <= bytes.length;) {
+      const tag = four(bytes, pos), size = view.getUint32(pos + 4, true);
+      pos += 8;
+      if (size > bytes.length - pos) return false;
+      if (tag === 'fmt ' && size >= 16) {
+        const channels = view.getUint16(pos + 2, true);
+        rate = view.getUint32(pos + 4, true);
+        align = view.getUint16(pos + 12, true);
+        supported = view.getUint16(pos, true) === 1 && view.getUint16(pos + 14, true) === 16 &&
+          [1, 2].includes(channels) && align === channels * 2 && rate >= 8000 && rate <= 48000;
+      }
+      if (tag === 'data') count = size;
+      pos += size + (size & 1);
+    }
+    if (!supported || !count || count % align) return false;
+    if (count / align > 60 * rate) tooLong();
+    return true;
+  }
+
+  async function audio(file, bytes) {
+    if (compatibleWav(bytes)) return { blob: file.slice(0, file.size, 'audio/wav'), extension: 'wav' };
+    const rate = 22050;
+    let decoded;
+    try {
+      // OfflineAudioContext never opens an audio device or starts playback.
+      decoded = await new OfflineAudioContext(1, 1, rate).decodeAudioData(bytes.buffer);
+    } catch {
+      fail('Браузер не смог прочитать звук. Попробуйте PCM WAV.', 'The browser could not decode the sound. Try PCM WAV.');
+    }
+    const frames = decoded.length;
+    if (frames > rate * 60) tooLong();
+    if (!frames) fail('Пустая аудиозапись.', 'Empty audio clip.');
+    const wav = new Uint8Array(44 + frames * 2);
+    const view = viewOf(wav);
+    wav.set(enc.encode('RIFF'));
+    view.setUint32(4, wav.length - 8, true);
+    wav.set(enc.encode('WAVEfmt '), 8);
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, rate, true);
+    view.setUint32(28, rate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    wav.set(enc.encode('data'), 36);
+    view.setUint32(40, frames * 2, true);
+    const channels = Array.from({ length: decoded.numberOfChannels }, (_, i) => decoded.getChannelData(i));
+    for (let i = 0; i < frames; i++) {
+      let sum = 0;
+      for (const channel of channels) sum += channel[i];
+      const sample = Math.round(sum * 32768 / channels.length);
+      view.setInt16(44 + i * 2, Math.max(-32768, Math.min(32767, sample)), true);
+    }
+    return { blob: new Blob([wav], { type: 'audio/wav' }), extension: 'wav', converted: true };
+  }
+
+  async function prepare(file, kind, name = '') {
+    if (!file || !file.size) fail('Пустой файл ' + name, 'Empty file ' + name);
+    if (file.size > 16 * MiB) limit();
+    if (!['audio', 'image'].includes(kind)) fail('Неизвестный тип файла.', 'Unknown media kind.');
+    const cached = prepared.get(file);
+    if (cached && cached.kind === kind) return { blob: file, extension: cached.extension };
+    const bytes = await bytesOf(file);
+    const media = kind === 'audio' ? await audio(file, bytes) : await picture(file, bytes);
+    if (media.blob.size > 16 * MiB) limit();
+    prepared.set(media.blob, { ...media, kind });
+    return { blob: media.blob, extension: media.extension };
+  }
+
+  const children = (node, tag) => node ? Array.from(node.children).filter(el => el.localName === tag) : [];
+  const child = (node, tag) => children(node, tag)[0];
+  const attr = (node, name) => node?.getAttribute(name)?.trim() || '';
+  const text = node => node?.textContent.trim() || '';
+  const flag = string => /^(true|1)$/i.test(string);
+  const validId = id => typeof id === 'string' && /^[a-z0-9._-]{1,64}$/i.test(id);
+  const invalidPack = () => fail('Некорректная структура пака.', 'Invalid pack structure.');
+  const maxQuestions = () => fail('Максимум 16 раундов, 128 тем и 512 вопросов.', 'Up to 16 rounds, 128 themes and 512 questions.');
+  const siqKey = name => unescapePath(name).replaceAll('\\', '/').toLowerCase();
+  const questionTypes = new Map([
+    ['', 'standard'], ['simple', 'standard'], ['withButton', 'standard'],
+    ['sponsored', 'noRisk'], ['noRisk', 'noRisk'], ['auction', 'stake'], ['stake', 'stake'],
+    ['cat', 'secret'], ['bagcat', 'secret'], ['secret', 'secret'], ['secretPublicPrice', 'secret'],
+    ['stakeAll', 'stakeAll'], ['allStake', 'stakeAll'], ['secretNoQuestion', 'gift'], ['forAll', 'forAll']
+  ]);
+  function credits(info, { say, warnings }) {
+    const lines = [];
+    for (const [group, entry, prefix] of [
+      ['authors', 'author', say('Автор', 'Author')],
+      ['sources', 'source', say('Источник', 'Source')]
+    ]) {
+      for (const node of children(child(info, group), entry)) {
+        const value = text(node);
+        if (!value) continue;
+        if (value.startsWith('@')) {
+          warnings.push(msg('Проверьте ссылку на автора или источник ', 'Check author or source reference ') + value);
+        }
+        lines.push(prefix + ' — ' + value);
+      }
+    }
+    return lines;
+  }
+
+  function rangeOf(param) {
+    const set = child(param, 'numberSet');
+    let low, high, step;
+    if (set) {
+      low = attr(set, 'minimum');
+      high = attr(set, 'maximum');
+      step = attr(set, 'step');
+    } else {
+      const value = text(param), match = /^\[\s*(\d+)\s*;\s*(\d+)\s*\](?:\/(\d+))?$/.exec(value);
+      if (match) [, low, high, step] = match;
+      else low = high = value;
+    }
+    if (![low, high, step || '0'].every(s => /^\d+$/.test(s) && Number(s) <= 100000)) return;
+    const minimum = Number(low), maximum = Number(high), increment = Number(step || '0');
+    if (minimum > maximum || (!minimum && (maximum || increment))) return;
+    return { minimum, maximum, step: increment };
+  }
+
+  function siqQuestion(node, final, id, context) {
+    const { loc, say, keys, warnings } = context;
+    const warn = (ru, en) => warnings.push(id + ' · ' + msg(ru, en));
+    const price = attr(node, 'price');
+    if (!/^\d+$/.test(price) || Number(price) > 100000 || (!final && !Number(price))) {
+      fail(id + ' · неверная цена вопроса.', id + ' · invalid question price.');
+    }
+    const legacyType = child(node, 'type');
+    const kind = legacyType ? attr(legacyType, 'name') : attr(node, 'type');
+    if (!questionTypes.has(kind)) warn('Неизвестный тип заменён на обычный.', 'Unknown type changed to standard.');
+    const q = { id, price: Number(price), type: questionTypes.get(kind) || 'standard' };
+    const time = attr(node, 'time');
+    if (time && time !== '0') {
+      if (/^\d+$/.test(time)) q.time = Math.min(120, Math.max(5, Number(time)));
+      if (!q.time || q.time !== Number(time)) warn('Таймер приведён к допустимому диапазону.', 'Timer adjusted to the supported range.');
+    }
+    const secret = {
+      minimum: 0, maximum: 0, step: 0, selectionMode: 'exceptCurrent', publicPrice: kind === 'secretPublicPrice'
+    };
+    const prompt = [], reveal = [], notes = [], answers = [];
+    function unavailable(hidden, label) {
+      const hint = hidden
+        ? say('Вложение в ответе недоступно', 'Answer attachment unavailable')
+        : say('Вложение недоступно. Проведите вручную или пропустите.', 'Attachment unavailable. Play manually or skip.');
+      (hidden ? notes : prompt).push('[' + hint + ']');
+      warn((hidden ? 'Пропущено вложение ответа' : 'Недоступное или лишнее вложение') + ' · ' + label,
+        (hidden ? 'Skipped answer attachment' : 'Unsupported, missing or extra attachment') + ' · ' + label);
+    }
+    function part(item, hidden) {
+      const type = attr(item, 'type').toLowerCase(), value = text(item);
+      const ref = flag(attr(item, 'isRef'));
+      if (['', 'say', 'text'].includes(type)) {
+        if (ref) unavailable(hidden, 'text');
+        else if (value) (hidden ? reveal : prompt).push(value);
+        return;
+      }
+      const media = type === 'image' ? 'image' : ['voice', 'audio'].includes(type) ? 'audio' : null;
+      const legacy = value.startsWith('@');
+      if (hidden || !media || q[media] || !(ref || legacy) || value.length > 720) {
+        unavailable(hidden, type);
+        return;
+      }
+      let key;
+      try { key = siqKey(legacy ? value.slice(1) : value); }
+      catch { unavailable(false, type); return; }
+      const folder = media === 'image' ? 'images/' : 'audio/';
+      const path = keys.get(key.startsWith(folder) ? key : folder + key);
+      if (path) q[media] = path;
+      else unavailable(false, type);
+    }
+    function items(param, hidden) {
+      for (const item of children(param, 'item')) part(item, hidden);
+    }
+    function parameter(param) {
+      const name = attr(param, 'name'), value = text(param);
+      switch (name) {
+        case 'question': items(param, false); break;
+        case 'answer': items(param, true); break;
+        case 'answerOptions':
+          for (const option of children(param, 'param')) {
+            const letter = attr(option, 'name');
+            if (letter) prompt.push(letter + ')');
+            items(option, false);
+          }
+          warn('Варианты ответа добавлены в текст.', 'Choices included in the question text.');
+          break;
+        case 'answerDeviation': if (value) notes.push('± ' + value); break;
+        case 'theme': if (value && value !== '-') secret.theme = loc(value); break;
+        case 'self': secret.selectionMode = flag(value) ? 'any' : 'exceptCurrent'; break;
+        case 'knows':
+          if (value === 'never') q.type = 'gift';
+          if (value === 'before') secret.publicPrice = true;
+          break;
+        case 'selectionMode':
+          if (['any', 'exceptCurrent', 'current'].includes(value)) secret.selectionMode = value;
+          else warn('Получатель по умолчанию — другой игрок.', 'Default recipient is another player.');
+          break;
+        case 'price':
+        case 'cost': {
+          const range = rangeOf(param);
+          if (range) Object.assign(secret, range);
+          else warn('Выбран автоматический диапазон цен.', 'Price range set to automatic.');
+          break;
+        }
+        case 'answerType': break; // Host judging, no automatic scoring.
+        default: warn('Пропущен параметр ' + name, 'Skipped parameter ' + name);
+      }
+    }
+    // Keep reveal content and judging notes out of the public prompt, including
+    // showContent steps after the script has asked for or accepted an answer.
+    for (const section of node.children) {
+      if (section.localName === 'scenario') {
+        let hidden = false;
+        for (const atom of children(section, 'atom')) {
+          if (attr(atom, 'type') === 'marker') hidden = true;
+          else part(atom, hidden);
+        }
+      } else if (['type', 'params'].includes(section.localName)) {
+        children(section, 'param').forEach(parameter);
+      } else if (section.localName === 'script') {
+        warn('Сценарий сведён к тексту и медиа.', 'Script flattened to text and media.');
+        let hidden = false;
+        for (const step of children(section, 'step')) {
+          const action = attr(step, 'type');
+          if (action === 'askAnswer' || action === 'accept') hidden = true;
+          for (const param of children(step, 'param')) {
+            const name = attr(param, 'name');
+            if (action === 'showContent' && name === 'content') items(param, hidden);
+            if (action === 'accept' && name === 'answer') items(param, true);
+          }
+        }
+      } else if (section.localName === 'right') {
+        answers.push(...children(section, 'answer').map(text).filter(Boolean));
+      } else if (section.localName === 'wrong') {
+        for (const value of children(section, 'answer').map(text).filter(Boolean)) {
+          notes.push(say('Не принимать — ', 'Reject — ') + value);
+        }
+      } else if (section.localName === 'info') {
+        notes.push(...children(section, 'comments').map(text).filter(Boolean));
+        notes.push(...credits(section, context));
+      }
+    }
+    if (final) q.type = 'stakeAll';
+    if (q.type === 'gift' || q.type === 'secret') q.secret = secret;
+    if (q.type === 'gift') {
+      delete q.image;
+      delete q.audio;
+      if (prompt.length) notes.push(prompt.join('\n'));
+      q.question = loc(say('Бонус без вопроса', 'Bonus without a question'));
+    } else {
+      if (!prompt.length && !q.image && !q.audio) warn('Нет условия вопроса.', 'Missing question prompt.');
+      q.question = loc(prompt.join('\n') || (q.image ? say('Посмотрите на изображение', 'Look at the image')
+        : q.audio ? say('Послушайте запись', 'Listen to the recording') : say('[Нет условия]', '[No prompt]')));
+    }
+    const solution = reveal.join('\n');
+    if (solution && !answers.length) answers.push(solution);
+    else if (solution && !answers.includes(solution) && solution !== answers.join(' / ')) notes.push(solution);
+    if (!answers.length) {
+      if (q.type !== 'gift') warn('Нет правильного ответа.', 'No correct answer provided.');
+      answers.push(q.type === 'gift' ? '—' : say('[Ответ не указан]', '[No answer provided]'));
+    }
+    if (answers.length > 16) {
+      notes.push(say('Дополнительные ответы — ', 'More accepted answers — ') + answers.splice(16).join(' / '));
+      warn('Ответы после 16-го перенесены в заметки.', 'Answers after the 16th moved to the host notes.');
+    }
+    q.answers = answers.map(loc);
+    if (notes.length) q.comment = loc(notes.join('\n'));
+    return q;
+  }
+
+  function siq(bytes, entries, warnings) {
+    if (bytes.length > 2 * MiB) fail('content.xml больше 2 МиБ.', 'content.xml exceeds 2 MiB.');
+    const xml = readText(bytes);
+    if (xml.length > 1048576 || /\0|<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(xml)) {
+      fail('Слишком большой XML или запрещённая директива.', 'XML too large or contains unsafe directives.');
+    }
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    const root = doc.documentElement;
+    if (root.localName !== 'package' || doc.getElementsByTagNameNS('*', 'parsererror').length ||
+        !/^[345](?:\.0)?$/.test(attr(root, 'version'))) {
+      fail('Требуется корректный SIQ версии 3–5.', 'Expected valid SIQ version 3–5.');
+    }
+    let level = [root];
+    for (let depth = 1; level.length; depth++) {
+      if (depth > 32) fail('В XML больше 32 уровней.', 'XML exceeds 32 levels.');
+      level = level.flatMap(node => Array.from(node.children));
+    }
+    const keys = new Map();
+    for (const path of entries.keys()) {
+      const key = siqKey(path);
+      keys.set(key, keys.has(key) ? null : path); // Never guess between ambiguous OPC names.
+    }
+    const lang = attr(root, 'language').toLowerCase();
+    const title = attr(root, 'name') || 'SIGame';
+    const russian = /[А-Яа-яЁё]/;
+    const fallback = lang ? (lang.startsWith('ru') ? 'ru' : 'en') :
+      (russian.test(title + root.textContent) ||
+       Array.from(root.getElementsByTagNameNS('*', 'theme')).some(t => russian.test(attr(t, 'name'))) ? 'ru' : 'en');
+    const loc = value => ({ [fallback]: value });
+    const say = (ru, en) => fallback === 'ru' ? ru : en;
+    const context = { loc, say, keys, warnings };
+    const id = attr(root, 'id');
+    const pack = {
+      version: 3, id: validId(id) ? id : 'siq-' + crc32(bytes).toString(16),
+      title: loc(title), fallback, rounds: []
+    };
+    const info = child(root, 'info');
+    const description = [text(child(info, 'comments')), ...credits(info, context)].filter(Boolean).join('\n');
+    if (description) pack.description = loc(description);
+    let finalRound, themes = 0, questions = 0, holes = 0;
+    const rounds = children(child(root, 'rounds'), 'round');
+    for (const [ri, roundNode] of rounds.entries()) {
+      const final = attr(roundNode, 'type').toLowerCase() === 'final';
+      const round = { name: loc(attr(roundNode, 'name') || '#' + (ri + 1)), final, themes: [] };
+      for (const themeNode of children(child(roundNode, 'themes'), 'theme')) {
+        const theme = { name: loc(attr(themeNode, 'name') || '#' + (themes + 1)), questions: [] };
+        for (const q of children(child(themeNode, 'questions'), 'question')) {
+          if (attr(q, 'price') === '-1') { holes++; continue; }
+          if (final && theme.questions.length) {
+            warnings.push(msg('В финальной теме оставлен первый вопрос.', 'Kept the first question of a final theme.'));
+            break;
+          }
+          if (++questions > 512) maxQuestions();
+          theme.questions.push(siqQuestion(q, final, 'q-' + questions, context));
+        }
+        if (!theme.questions.length) warnings.push(msg('Пропущена пустая тема.', 'Skipped an empty theme.'));
+        else {
+          if (++themes > 128) maxQuestions();
+          round.themes.push(theme);
+        }
+      }
+      if (!round.themes.length) warnings.push(msg('Пропущен пустой раунд.', 'Skipped an empty round.'));
+      else if (!final) pack.rounds.push(round);
+      else if (finalRound) {
+        finalRound.themes.push(...round.themes);
+        warnings.push(msg('Финальные темы объединены в один раунд.', 'Merged the final themes into a single round.'));
+      } else {
+        finalRound = round;
+        if (ri + 1 !== rounds.length) warnings.push(msg('Финал перенесён в конец.', 'Moved the final to the end.'));
+      }
+    }
+    if (holes) warnings.push(msg('Пропущено пустых ячеек — ', 'Skipped empty cells — ') + holes);
+    if (finalRound) pack.rounds.push(finalRound);
+    if (!questions) invalidPack();
+    if (pack.rounds.length > 16) maxQuestions();
+    return pack;
+  }
+
+  // Account for optional extension fields too. These share the parser's
+  // nesting, open key and token limits with the playable parts of the pack.
+  function checkManifest(value) {
+    const tooComplex = () => fail('Слишком сложная структура pack.json.', 'The pack.json structure is too complex.');
+    function tokens(node, depth, keys) {
+      if (!node || typeof node !== 'object') return 1;
+      if (depth > 24) tooComplex();
+      const array = Array.isArray(node);
+      const children = array ? node : Object.values(node);
+      if (!array && keys + children.length > 1024) tooComplex();
+      let n = 2 + Math.max(0, children.length - 1);
+      for (const child of children) {
+        if (!array) { keys++; n += 2; }
+        n += tokens(child, depth + 1, keys);
+      }
+      return n;
+    }
+    const count = tokens(value, 1, 0) - 1;
+    const source = JSON.stringify(value);
+    if (count + (source.match(/\\./g) || []).length > 250000) tooComplex();
+    if (source.includes('\ufffd')) {
+      fail('Проверьте кодировку текста. Найден символ �.', 'Check the text encoding. Found a replacement character.');
+    }
+    return source;
+  }
+
+  function manifest(bytes) {
+    let source;
+    try { source = JSON.parse(readText(bytes)); }
+    catch { fail('Не удалось прочитать pack.json.', 'Could not parse pack.json.'); }
+    if (source?.version !== 3) unsupported();
+    checkManifest(source);
+    return source;
+  }
+
+  function* questionsOf(pack) {
+    if (pack?.version !== 3 || !['ru', 'en'].includes(pack.fallback) || !Array.isArray(pack.rounds) ||
+        !pack.rounds.length || (window.Studio && !window.Studio.structure(pack))) invalidPack();
+    let themes = 0, questions = 0;
+    if (pack.rounds.length > 16) maxQuestions();
+    for (const round of pack.rounds) {
+      if (!Array.isArray(round?.themes) || !round.themes.length) invalidPack();
+      for (const theme of round.themes) {
+        if (++themes > 128) maxQuestions();
+        if (!Array.isArray(theme?.questions) || !theme.questions.length) invalidPack();
+        for (const question of theme.questions) {
+          if (++questions > 512) maxQuestions();
+          if (!question?.question || !Array.isArray(question.answers)) invalidPack();
+          yield question;
+        }
+      }
+    }
+  }
+  const correctExtension = (path, ext) => ext === 'jpg' ? /\.jpe?g$/i.test(path) : path.toLowerCase().endsWith('.' + ext);
+  const pictureLimit = [
+    'Для изображений нужно больше 64 МиБ. Сократите их количество или разрешение.',
+    'Pictures need more than 64 MiB. Reduce their number or resolution.'
+  ];
+  // Each unique path keeps one texture. Only the picture being prepared needs scratch space.
+  function pictureUsage(files) {
+    let retained = 0, peak = 0, count = 0;
+    for (const file of files.values()) {
+      const info = prepared.get(file);
+      if (info?.kind !== 'image') continue;
+      peak = Math.max(peak, retained + info.work);
+      retained += info.w * info.h * 4;
+      count++;
+    }
+    return {count, peak, limit: pictureBudget, over: peak > pictureBudget};
+  }
+
+  // Store imported pixels instead of the temporary PNG preview. This also
+  // preserves untouched RGB data and transparent colors across draft reloads.
+  function draftFiles(files) {
+    const draft = new Map();
+    for (const [path,file] of files) {
+      const info = prepared.get(file);
+      draft.set(path, info?.raw ? {raw:info.raw, w:info.w, h:info.h} : file);
+    }
+    return draft;
+  }
+
+  async function restorePictures(files) {
+    for (const [path, file] of files) {
+      if (!/\.(png|jpe?g)$/i.test(path)) continue;
+      if (!file.raw) {
+        files.set(path, (await prepare(file, 'image', path)).blob);
+        continue;
+      }
+      const {raw, w, h} = file;
+      if (!(raw instanceof Blob) || !fits(w,h) || ![3,4].includes(raw.size / (w*h))) badPicture();
+      const preview = await editablePicture(await bytesOf(raw), w, h);
+      const extension = /\.png$/i.test(path) ? 'png' : 'jpg';
+      prepared.set(preview, {raw, w, h, kind:'image', extension, work:12*w*h+65536});
+      files.set(path, preview);
+    }
+  }
+
+  async function optimizePictures(files, progress) {
+    const {count} = pictureUsage(files);
+    // Up to one MiB per texture. Leave eight MiB for the current decoder.
+    const maxPixels = Math.min(512 * 512, Math.floor((pictureBudget - 8 * MiB) / (4 * Math.max(1, count))));
+    const output = new Map(files);
+    let index = 0, changed = 0;
+    for (const [path, file] of files) {
+      const info = prepared.get(file);
+      if (info?.kind !== 'image') continue;
+      progress?.(++index, count);
+      if (info.w * info.h <= maxPixels && info.work <= 8 * MiB) continue;
+      const image = await createImageBitmap(file);
+      try {
+        const result = await resample(image, info.extension, maxPixels);
+        prepared.set(result.blob, {...result, kind: 'image'});
+        output.set(path, result.blob);
+        changed++;
+      } finally { image.close(); }
+    }
+    const usage = pictureUsage(output);
+    if (usage.over) fail('Не удалось уложиться в 64 МиБ. Уменьшите число картинок.', 'Still above 64 MiB. Remove some images.');
+    return {files: output, usage, changed};
+  }
+
+  // Decode each referenced medium just once, even when reused by many questions.
+  async function siqMedia(pack, entries, warnings) {
+    const files = new Map(), converted = new Map();
+    let next = 1, total = 0;
+    for (const q of questionsOf(pack)) {
+      for (const kind of ['image', 'audio']) {
+        const path = q[kind];
+        if (path === undefined) continue;
+        if (typeof path !== 'string') invalidPack();
+        checkPath(path);
+        const key = kind + ':' + path;
+        if (!converted.has(key)) {
+          let media;
+          try { media = await prepare(entries.get(path), kind, path); }
+          catch (error) {
+            warnings.push(path + ' · ' + error.message);
+            converted.set(key, null);
+          }
+          if (media) {
+            const { blob, extension } = media;
+            total += blob.size;
+            if (total > 64 * MiB) limit();
+            let output = path;
+            if (!correctExtension(output, extension) || (kind === 'image' && enc.encode(path).length > 236)) {
+              do { output = 'media/' + kind + '-' + next++ + '.' + extension; }
+              while (entries.has(output) || files.has(output));
+            }
+            if (prepared.get(blob).converted || output !== path) {
+              warnings.push(path + ' · ' + msg('подготовлено как ', 'prepared as ') + extension.toUpperCase());
+            }
+            files.set(output, blob);
+            converted.set(key, output);
+          }
+        }
+        if (converted.get(key)) q[kind] = converted.get(key);
+        else {
+          delete q[kind];
+          const hint = pack.fallback === 'ru' ? '[Вложение недоступно]' : '[Attachment unavailable]';
+          q.question[pack.fallback] += '\n' + hint;
+        }
+      }
+    }
+    if (pictureUsage(files).over) warnings.push(msg(...pictureLimit));
+    return files;
+  }
+
+  async function read(file) {
+    const fromSiq = /\.siq$/i.test(file.name);
+    if (!fromSiq && !/\.vrc\.zip$/i.test(file.name)) unsupported();
+    const entries = await unzip(file, fromSiq);
+    const warnings = [];
+    if (fromSiq) {
+      const pack = siq(await bytesOf(entries.get('content.xml')), entries, warnings);
+      const files = await siqMedia(pack, entries, warnings);
+      return { pack, files, warnings };
+    }
+    const pack = manifest(await bytesOf(entries.get('pack.json')));
+    const files = await openFast(entries, pack);
+    return { pack, files, warnings };
+  }
+
+  async function collect(pack, files) {
+    if (window.Studio) {
+      const first = window.Studio.inspect(pack, files, msg).errors[0];
+      if (first) throw new Error(first.text);
+    }
+    const manifest = new Blob([checkManifest(pack)], { type: 'application/json' });
+    if (manifest.size > MiB) fail('pack.json больше 1 МиБ.', 'pack.json exceeds 1 MiB.');
+    const output = new Map([['pack.json', manifest]]);
+    for (const q of questionsOf(pack)) {
+      for (const kind of ['image', 'audio']) {
+        const path = q[kind];
+        if (path === undefined) continue;
+        if (typeof path !== 'string') invalidPack();
+        checkPath(path);
+        if (output.has(path)) {
+          if (prepared.get(output.get(path))?.kind !== kind) invalidPack();
+          continue;
+        }
+        const { blob, extension } = await prepare(files.get(path), kind, path);
+        if (!correctExtension(path, extension)) {
+          fail('Проверьте расширение файла ' + path, 'Check the file extension of ' + path);
+        }
+        output.set(path, blob);
+      }
+    }
+    return output;
+  }
+
+  // A .vrc.zip is Store-only. pack.json stays v3, and each image path
+  // acquires ".raw" on disk. Heights/widths live in the first ZIP entry.
+  const blockBytes = 49152;
+  const fastName = 'studio.fast';
+  function blockCrc(bytes) {
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += 8192) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    }
+    return crc32(enc.encode(btoa(binary)));
+  }
+  function indexRecord(view, pos, path, w, h, bytes) {
+    view.setUint16(pos, w, true);
+    view.setUint16(pos + 2, h, true);
+    view.setUint32(pos + 4, blockCrc(enc.encode(path)), true);
+    view.setUint32(pos + 8, crc32(bytes), true);
+    pos += 12;
+    for (let i = 0; i < bytes.length; i += blockBytes) {
+      view.setUint32(pos, blockCrc(bytes.subarray(i, i + blockBytes)), true);
+      pos += 4;
+    }
+    return pos;
+  }
+
+  // Budget the actual ZIP headers, index, WAVs and manifest before resizing.
+  // A common pixel cap preserves smaller pictures at their original resolution.
+  async function fastPlan(pack, files) {
+    const entries = await collect(pack, files);
+    if (entries.size > 127) fail('В VRChat ZIP можно добавить до 126 вложений.', 'VRChat ZIP allows up to 126 attachments.');
+    const rows = [];
+    const overhead = path => 76 + 2 * enc.encode(path).length;
+    let headers = 22 + overhead(fastName);
+    for (const [path, file] of entries) {
+      const info = prepared.get(file);
+      const picture = info?.kind === 'image';
+      const name = picture ? path + '.raw' : path;
+      checkPath(name);
+      headers += overhead(name);
+      rows.push({name, file, w:0, h:0, size:file.size, info,
+        channels:picture ? (info.raw ? info.raw.size / (info.w * info.h) : info.extension === 'png' ? 4 : 3) : 0});
+    }
+    function fit(cap) {
+      let size = headers, indexSize = 4, pictures = 0, resized = 0;
+      let retained = 0, peak = 0;
+      for (const row of rows) {
+        if (row.channels) {
+          const {w,h} = row.info;
+          const scale = Math.min(1, Math.sqrt(cap / (w*h)));
+          row.w = Math.max(1, Math.floor(w * scale));
+          row.h = Math.max(1, Math.floor(h * scale));
+          row.size = row.w * row.h * row.channels;
+          // Keep half of the 64 MiB image budget for the previous play
+          // copy until all visitors accept its replacement.
+          const bytes = row.w * row.h * 4;
+          peak = Math.max(peak, retained + bytes * 3 + 65536);
+          retained += bytes;
+          pictures++;
+          if (row.w < w || row.h < h) resized++;
+        }
+        indexSize += 12 + 4 * Math.ceil(row.size / blockBytes);
+        size += row.size;
+      }
+      return {rows, size:size + indexSize, indexSize, pictures, resized, peak};
+    }
+    let lo = 1, hi = 1048576;
+    if (fit(lo).size > 32 * MiB) {
+      fail('Текст и звук не оставляют места в 32 МиБ. Сократите записи.', 'Text and audio leave no room in 32 MiB. Shorten the recordings.');
+    }
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      const trial = fit(mid);
+      if (trial.size <= 32 * MiB && trial.peak <= pictureBudget / 2) lo = mid;
+      else hi = mid - 1;
+    }
+    return fit(lo);
+  }
+
+  async function rawPixels({file, info, w, h, channels, size}) {
+    if (info.raw && w === info.w && h === info.h) return bytesOf(info.raw);
+    const bitmap = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    try {
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      // Unity texture row zero is the bottom of the image.
+      ctx.setTransform(1, 0, 0, -1, 0, h);
+      ctx.drawImage(bitmap, 0, 0, w, h);
+      const rgba = ctx.getImageData(0, 0, w, h).data;
+      if (channels === 4) return new Uint8Array(rgba.buffer);
+      const rgb = new Uint8Array(size);
+      for (let i = 0, j = 0; i < rgba.length; i += 4) {
+        rgb[j++] = rgba[i]; rgb[j++] = rgba[i+1]; rgb[j++] = rgba[i+2];
+      }
+      return rgb;
+    } finally { bitmap.close(); canvas.width = canvas.height = 0; }
+  }
+
+  async function writeFast(plan, progress) {
+    const index = new Uint8Array(plan.indexSize), view = viewOf(index);
+    index.set(enc.encode('QSF1'));
+    const output = new Map([[fastName, null]]);
+    let pos = 4;
+    for (const row of plan.rows) {
+      progress?.(output.size, plan.rows.length);
+      const data = row.channels ? await rawPixels(row) : await bytesOf(row.file);
+      pos = indexRecord(view, pos, row.name, row.w, row.h, data);
+      output.set(row.name, row.channels ? new Blob([data]) : row.file);
+    }
+    output.set(fastName, new Blob([index]));
+    const result = await zip(output);
+    if (result.size !== plan.size || pos !== index.length) invalid();
+    return result;
+  }
+
+  // PNG previews let the browser display the stored pixels without a JPEG encode.
+  async function editablePicture(data, w, h) {
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    try {
+      const ctx = canvas.getContext('2d');
+      const image = ctx.createImageData(w,h);
+      const channels = data.length / (w*h);
+      for (let y = 0; y < h; y++) {
+        let dest = (h - 1 - y) * w * 4;
+        if (channels === 4) image.data.set(data.subarray(y*w*4, (y+1)*w*4), dest);
+        else for (let src = y*w*3; src < (y+1)*w*3; src += 3) {
+          image.data[dest++] = data[src]; image.data[dest++] = data[src+1];
+          image.data[dest++] = data[src+2]; image.data[dest++] = 255;
+        }
+      }
+      ctx.putImageData(image,0,0);
+      const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!png) badPicture();
+      return png;
+    } finally { canvas.width = canvas.height = 0; }
+  }
+  async function openFast(entries, pack) {
+    const index = await bytesOf(entries.get(fastName));
+    if (four(index, 0) !== 'QSF1') invalid();
+    const expected = new Uint8Array(index.length);
+    expected.set(index.subarray(0,4));
+    const view = viewOf(index), output = new Map();
+    let pos = 4;
+    for (const [name,file] of entries) {
+      if (name === fastName) continue;
+      if (!file.size || pos + 12 + Math.ceil(file.size / blockBytes) * 4 > index.length) invalid();
+      const w = view.getUint16(pos, true), h = view.getUint16(pos + 2, true);
+      const data = await bytesOf(file);
+      pos = indexRecord(viewOf(expected), pos, name, w, h, data);
+      if (name.endsWith('.raw')) {
+        const path = name.slice(0,-4);
+        if (!/\.(png|jpe?g)$/i.test(path) || !fits(w,h) || ![3,4].includes(file.size/(w*h))) invalid();
+        output.set(path, {raw:file, w, h});
+      } else {
+        if (w || h || (name !== 'pack.json' && (!/\.wav$/i.test(name) || !compatibleWav(data)))) invalid();
+        if (name !== 'pack.json') output.set(name, file.slice(0, file.size, 'audio/wav'));
+      }
+    }
+    if (pos !== index.length || index.some((n,i) => expected[i] !== n)) invalid();
+    const used = new Set();
+    for (const q of questionsOf(pack)) {
+      for (const kind of ['image', 'audio']) {
+        const path = q[kind];
+        if (path === undefined) continue;
+        const entry = output.get(path);
+        if (!entry || Boolean(entry.raw) !== (kind === 'image')) invalid();
+        used.add(path);
+      }
+    }
+    if (used.size !== output.size) invalid();
+    await restorePictures(output);
+    return output;
+  }
+
+  window.PackIO = Object.freeze({ read, fastPlan, writeFast, prepare, pictureUsage, draftFiles, restorePictures, optimizePictures,
+    isPictureWarning: text => pictureLimit.includes(text) });
+})();
+</script>
+<script>// Original bilingual demo. No URLs or third-party questions.
+(() => {
+  const local = (ru, en) => ({ru, en});
+  let id = 0;
+  function q(ru, en, a, b, type = 'standard', extra = {}) {
+    return {id: 'quiz-' + ++id, type, question: local(ru, en), answers: [local(a, b)], ...extra};
+  }
+  const theme = (ru, en, questions) => ({name: local(ru, en), questions});
+  const round = (ru, en, base, themes) => {
+    for (const t of themes) t.questions.forEach((v, i) => { v.price = base * (i + 1); });
+    return {name: local(ru, en), final: !base, themes};
+  };
+  window.SamplePack = {
+    version: 3, id: 'friday-night', title: local('Пятничный квиз', 'Friday Night Quiz'), fallback: 'ru',
+    description: local('Короткая игра с аукционом, ставками и финалом.', 'A short match with an auction, wagers and a final.'),
+    rounds: [
+      round('Разминка', 'Warm-up', 100, [
+        theme('Планета Земля', 'Planet Earth', [
+          q('Какой океан разделяет Европу и Северную Америку?', 'Which ocean separates Europe and North America?', 'Атлантический океан', 'Atlantic Ocean', 'standard', {
+            answers: [local('Атлантический океан','Atlantic Ocean'),local('Атлантика','The Atlantic')],
+            comment: local('Засчитайте и краткую форму ответа.', 'Accept the short form too.')
+          }),
+          q('Назовите самую длинную горную цепь Южной Америки.', 'Name the longest mountain range in South America.', 'Анды', 'The Andes', 'noRisk'),
+          q('Как называется прибор, которым измеряют атмосферное давление?', 'Which instrument measures atmospheric pressure?', 'Барометр', 'Barometer', 'secret', {
+            secret: {theme: local('Погода', 'Weather'), minimum: 100, maximum: 500, step: 200, selectionMode: 'any', publicPrice: false}
+          }),
+          q('Как называется линия на карте, соединяющая точки с одинаковой температурой?', 'What line joins points of equal temperature on a map?', 'Изотерма', 'Isotherm', 'stake')
+        ]),
+        theme('Музыка', 'Music', [
+          q('Сколько струн у классической гитары?', 'How many strings does a classical guitar have?', 'Шесть', 'Six'),
+          q('Как называют пение без инструментального сопровождения?', 'What do we call singing without instrumental accompaniment?', 'А капелла', 'A cappella', 'forAll'),
+          q('Какой знак повышает ноту на полтона?', 'Which sign raises a note by a semitone?', 'Диез', 'Sharp'),
+          q('В какой стране родился композитор Антонио Вивальди?', 'In which present-day country was Antonio Vivaldi born?', 'Италия', 'Italy')
+        ]),
+        theme('Города', 'Cities', [
+          q('В каком городе стоит Колизей?', 'Which city is home to the Colosseum?', 'Рим', 'Rome'),
+          q('Столицей какой страны является Рейкьявик?', 'Reykjavík is the capital of which country?', 'Исландия', 'Iceland'),
+          q('Какой город разделён Босфором между Европой и Азией?', 'Which city is split between Europe and Asia by the Bosphorus?', 'Стамбул', 'Istanbul'),
+          q('Назовите город у слияния Оки и Волги.', 'Name the city where the Oka meets the Volga.', 'Нижний Новгород', 'Nizhny Novgorod')
+        ]),
+        theme('На экране', 'On screen', [
+          q('Кто командует «Мотор!» на съёмочной площадке?', 'Who usually calls “Action!” on a film set?', 'Режиссёр', 'Director'),
+          q('Как называется короткий рекламный ролик будущего фильма?', 'What is a short promotional video for an upcoming film called?', 'Трейлер', 'Trailer'),
+          q('Как называется фильм о событиях до первой части?', 'What is a film set before the events of an earlier film called?', 'Приквел', 'Prequel'),
+          q('Какой город принимает кинофестиваль с наградой «Золотая пальмовая ветвь»?', 'Which city hosts the festival that awards the Palme d’Or?', 'Канны', 'Cannes', 'stakeAll')
+        ])
+      ]),
+      round('Точный расчёт', 'Quick maths', 200, [
+        theme('Счёт в уме', 'Mental maths', [
+          q('Сколько минут в четверти суток?', 'How many minutes are in a quarter of a day?', '360', '360'),
+          q('В корзине 24 яблока. Треть раздали, затем съели половину оставшихся. Сколько осталось?', 'Of 24 apples, a third were given away, then half the rest were eaten. How many remain?', '8', '8', 'forAll'),
+          q('Чему равна сумма первых десяти положительных целых чисел?', 'What is the sum of the first ten positive integers?', '55', '55', 'stake')
+        ]),
+        theme('Время', 'Time', [
+          q('Сколько секунд в пяти минутах?', 'How many seconds are in five minutes?', '300', '300'),
+          q('Сколько лет в двух с половиной веках?', 'How many years are in two and a half centuries?', '250', '250', 'noRisk'),
+          q('Сколько раз за 12 часов совпадают стрелки обычных часов, если начать в полночь и не считать её?', 'How many times do clock hands coincide in 12 hours from midnight, excluding midnight?', '11', '11', 'stakeAll', {time: 45})
+        ]),
+        theme('Геометрия', 'Geometry', [
+          q('Сколько вершин у куба?', 'How many vertices does a cube have?', '8', '8'),
+          q('Как называется треугольник, у которого все стороны равны?', 'What is a triangle with three equal sides called?', 'Равносторонний', 'Equilateral'),
+          q('Бонус игроку', 'Player bonus', '—', '—', 'gift', {secret: {minimum: 200, maximum: 200, step: 0, selectionMode: 'exceptCurrent', publicPrice: true}})
+        ])
+      ]),
+      round('Финал', 'Final', 0, [
+        theme('В небе', 'In the sky', [q('Назовите самую яркую звезду ночного неба.', 'Name the brightest star in the night sky.', 'Сириус', 'Sirius', 'stakeAll')]),
+        theme('На воде', 'On the water', [q('Как называется судно с двумя параллельными корпусами?', 'What is a boat with two parallel hulls called?', 'Катамаран', 'Catamaran', 'stakeAll')]),
+        theme('За столом', 'At the table', [q('Какой шахматный ход перемещает сразу две фигуры одного цвета?', 'Which chess move moves two pieces of the same colour at once?', 'Рокировка', 'Castling', 'stakeAll')])
+      ])
+    ]
+  };
+})();</script>
+<script>// The editor keeps questions and file handles separate. Undo snapshots share immutable Blobs.
+(() => {
+  const types = {
+    standard: ['Обычный', 'Standard', 'bell'], noRisk: ['Без риска', 'No risk', 'shield'],
+    secret: ['Кот в мешке', 'Secret', 'box'], stake: ['Аукцион', 'Auction', 'hammer'],
+    stakeAll: ['Ставки всех', 'All wager', 'coins'], gift: ['Бонус', 'Gift', 'gift'],
+    forAll: ['Отвечают все', 'Everyone answers', 'users']
+  };
+  const secret = () => ({minimum: 0, maximum: 0, step: 0, selectionMode: 'exceptCurrent', publicPrice: false});
+  const uid = () => 'q-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), x => x.toString(16).padStart(2,'0')).join('');
+  const question = (lang, price, final) => ({
+    id: uid(), price: final ? 0 : price, type: final ? 'stakeAll' : 'standard',
+    question: {[lang]: ''}, answers: [{[lang]: ''}]
+  });
+  const theme = (lang, n, final, count = 1) => ({
+    name: {[lang]: (lang === 'ru' ? 'Тема ' : 'Theme ') + n},
+    questions: Array.from({length: final ? 1 : count}, (_, i) => question(lang, (i + 1) * 100, final))
+  });
+  const round = (lang, n, final = false, width = 1, height = 1) => ({
+    name: {[lang]: final ? (lang === 'ru' ? 'Финал' : 'Final') : (lang === 'ru' ? 'Раунд ' : 'Round ') + n},
+    final, themes: Array.from({length: width}, (_, i) => theme(lang, i + 1, final, height))
+  });
+  const blank = (lang, title, width, height) => ({
+    id: uid(), title: {[lang]: title}, version: 3, fallback: lang, rounds: [round(lang, 1, false, width, height)]
+  });
+  const validId = x => typeof x === 'string' && /^[A-Za-z0-9._-]{1,64}$/.test(x);
+  const object = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const range = (n, a, b) => Number.isInteger(n) && n >= a && n <= b;
+  const list = (v, max) => Array.isArray(v) && range(v.length, 1, max);
+  const encode = s => new TextEncoder().encode(s).length;
+  const fileKey = (name, kind) => typeof name === 'string' && encode(name) <= (kind === 'image' ? 236 : 240) &&
+    !/[\\:\0]/.test(name) && name.split('/').every(p => p && p !== '.' && p !== '..') &&
+    (kind === 'image' ? /\.(png|jpe?g)$/i : /\.wav$/i).test(name);
+
+  // Reject invalid structure before rendering imported fields. Blank strings are allowed
+  // in drafts, while export also checks content, ownership of media and game limits.
+  function structure(p) {
+    const loc = x => object(x) && ['ru','en'].every(k => x[k] === undefined || typeof x[k] === 'string');
+    return object(p) && p.version === 3 && ['ru','en'].includes(p.fallback) && loc(p.title) &&
+      (p.description === undefined || loc(p.description)) && list(p.rounds,16) && p.rounds.every(r => object(r) &&
+      typeof r.final === 'boolean' && loc(r.name) && list(r.themes,128) && r.themes.every(t =>
+        object(t) && loc(t.name) && list(t.questions,512) && t.questions.every(q =>
+          object(q) && typeof q.type === 'string' && Object.hasOwn(types, q.type) && loc(q.question) && list(q.answers,16) &&
+          q.answers.every(loc) && (q.comment === undefined || loc(q.comment)) &&
+          (q.secret === undefined || (object(q.secret) && (q.secret.theme === undefined || loc(q.secret.theme)))))));
+  }
+
+  function inspect(p, files, tr) {
+    const errors = [], ids = new Set(), used = new Set();
+    let themes = 0, questions = 0, images = 0, audio = 0, bytes = 0, path = [];
+    let translated = 0, fields = 0;
+    const problem = (ru, en) => errors.push({text: tr(ru,en), path: path.slice()});
+    const locale = (v, ru, en) => {
+      fields++;
+      if (v?.[p.fallback === 'ru' ? 'en' : 'ru']?.trim()) translated++;
+      if (!object(v) || !v[p.fallback]?.trim()) problem(ru + ' · заполните ' + p.fallback.toUpperCase(), en + ' · fill in ' + p.fallback.toUpperCase());
+      else if (['ru','en'].some(k => v?.[k] !== undefined && (!v[k].trim() || v[k].length > 4096 || /[\0\ufffd]|[\ud800-\udfff]/u.test(v[k]))))
+        problem(ru + ' · проверьте символы и длину до 4096 знаков', en + ' · check encoding and use 1–4096 characters');
+    };
+    if (!structure(p)) {
+      problem('Неверная структура пака', 'Invalid pack structure');
+      return {errors, used, themes, questions, images, audio, bytes};
+    }
+    if (!validId(p.id)) problem('Проверьте ID пака', 'Check the pack ID');
+    locale(p.title, 'Название пака', 'Pack title');
+    if (p.description !== undefined) locale(p.description, 'Описание', 'Description');
+    p.rounds.forEach((r, ri) => {
+      path = [ri];
+      if (r.final && ri !== p.rounds.length - 1) problem('Финал должен быть последним', 'The final must be last');
+      locale(r.name, 'Название раунда', 'Round name');
+      r.themes.forEach((t, ti) => {
+        path = [ri,ti]; themes++;
+        locale(t.name, 'Тема', 'Theme');
+        if (r.final && t.questions.length !== 1) problem('В финале один вопрос на тему', 'Use one question per final theme');
+        t.questions.forEach((q, qi) => {
+          path = [ri,ti,qi]; questions++;
+          if (!validId(q.id) || ids.has(q.id)) problem('Проверьте уникальность ID вопроса', 'Check question ID and uniqueness');
+          ids.add(q.id);
+          if (!range(q.price, r.final ? 0 : 1, 100000)) problem('Проверьте цену, максимум 100 000', 'Check price, maximum 100,000');
+          if (q.time !== undefined && q.time !== 0 && !range(q.time,5,120)) problem('Таймер от 5 до 120 с или пустое поле', 'Time must be 5–120 s or blank');
+          if (r.final && q.type !== 'stakeAll') problem('В финале все делают ставки', 'All players wager in the final');
+          locale(q.question, 'Вопрос', 'Question');
+          q.answers.forEach((a,i) => locale(a, 'Ответ ' + (i+1), 'Answer ' + (i+1)));
+          if (['ru','en'].some(k => q.answers.map(a => a[k] || a[p.fallback]).join(' / ').length > 4096))
+            problem('Ответы вместе длиннее 4096 знаков', 'Answers exceed 4096 characters combined');
+          if (q.comment !== undefined) locale(q.comment,'Комментарий','Note');
+          if (q.secret !== undefined) {
+            const s = q.secret;
+            if (s.theme !== undefined) locale(s.theme, 'Скрытая тема', 'Secret theme');
+            if (!['secret','gift'].includes(q.type) || !['any','exceptCurrent','current'].includes(s.selectionMode) ||
+                typeof s.publicPrice !== 'boolean' || !range(s.step,0,100000) ||
+                !(s.minimum === 0 && s.maximum === 0 && s.step === 0 ||
+                  range(s.minimum,1,100000) && range(s.maximum,s.minimum,100000)))
+              problem('Проверьте получателя, минимум, максимум и шаг', 'Check the recipient, minimum, maximum and increment');
+          }
+          for (const kind of ['image','audio']) if (q[kind] !== undefined) {
+            const key = q[kind];
+            if (!fileKey(key,kind) || !files.get(key)?.size) problem('Отсутствует вложение или неверное имя', 'Missing attachment or invalid file name');
+            else if (!used.has(key)) {
+              used.add(key);
+              const size = files.get(key).size;
+              if (size > 16*1048576) problem('Вложение больше 16 МиБ','Attachment exceeds 16 MiB');
+              bytes += size;
+              if (kind === 'image') images++; else audio++;
+            }
+          }
+        });
+      });
+    });
+    path = [];
+    if (themes > 128 || questions > 512) problem('Максимум 128 тем и 512 вопросов', 'Up to 128 themes and 512 questions');
+    if (used.size > 126) problem('В паке больше 126 вложений', 'More than 126 attachments');
+    const jsonSize = encode(JSON.stringify(p));
+    if (jsonSize > 1048576) problem('Описание пака больше 1 МиБ', 'Manifest exceeds 1 MiB');
+    if (bytes + jsonSize > 64*1048576) problem('Черновик больше 64 МиБ', 'Draft size exceeds 64 MiB');
+    return {errors, used, themes, questions, images, audio, bytes, translated, fields};
+  }
+  window.Studio = {types, uid, secret, question, theme, round, blank, inspect, structure};
+})();</script>
+<script>(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const bar = $('#bar'), app = $('#app'), modal = $('#modal');
+const paths = {
+  add:'M12 5v14M5 12h14', close:'M6 6l12 12M6 18 18 6', right:'m9 6 6 6-6 6', left:'m15 6-6 6 6 6',
+  up:'m6 15 6-6 6 6', down:'m6 9 6 6 6-6', prev:'m10 5-7 7 7 7M3 12h18',
+  open:'M3 19V5q0-1 1-1h6l2 3h7q1 0 1 1v2M3 19l3-9h16l-3 10H4Z',
+  pack:'m3 7 9-5 9 5-9 5zm0 5 9 5 9-5M3 17l9 5 9-5',
+  save:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4', grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  check:'m4 12 5 5L20 6', checkCircle:'M21 12a9 9 0 1 0-9 9 9 9 0 0 0 9-9ZM8 12l3 3 5-6',
+  clock:'M21 12a9 9 0 1 0-9 9 9 9 0 0 0 9-9ZM12 7v5l3 2',
+  undo:'M9 5 4 10l5 5M4 10h10q6 0 6 6v3', redo:'m15 5 5 5-5 5m5-5H10q-6 0-6 6v3',
+  info:'M21 12a9 9 0 1 0-9 9 9 9 0 0 0 9-9ZM12 11v5m0-9v.5',
+  edit:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zm10-10 4 4', copy:'M8 8h12v13H8zM4 16H3V3h12v2',
+  delete:'M4 6h16M9 6V3h6v3m-9 0 1 15h10l1-15m-8 4v7m4-7v7',
+  image:'M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 6M10 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z',
+  shrink:'M3 3l6 6m0-5v5H4m17-6-6 6m5 0h-5V4M3 21l6-6m-5 0h5v5m12 1-6-6m5 0h-5v5',
+  audio:'M9 18V5l11-2v13M9 9l11-2M9 18a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Zm11-2a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Z',
+  eye:'M2 12Q12 -3 22 12 12 27 2 12ZM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z',
+  more:'M5 12h.2M12 12h.2M19 12h.2', warn:'M12 3 2 21h20ZM12 9v5m0 3v.2',
+  bell:'M3 17h18M5 17v-2a7 7 0 0 1 14 0v2M12 5v3M10 5h4M3 20h18', users:'M14 9a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20q0-5 7-5t7 5M17 6q6 3 0 6m2 3 3 4',
+  box:'M3 7 12 2l9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M8 5l9 4',
+  hammer:'m9 5 3-3 10 10-3 3ZM16 5l3 3M5 9l10 10m-3-7L3 21l-1-2 8-9M14 21h8',
+  shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6',
+  coins:'M16 7a7 4 0 1 1-14 0 7 4 0 1 1 14 0ZM2 7v7q0 3 6 4m8-11v3M2 11q0 3 6 3m14 2a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z',
+  gift:'M4 12h16v9H4zm-1-5h18v5H3zm9 0v14M12 7Q5 7 6 4t6 3q5-6 6-3t-6 3',
+  trophy:'M7 3h10v7a5 5 0 0 1-10 0ZM7 5H3q0 7 5 7m9-7h4q0 7-5 7M12 15v5m-4 1h8',
+  globe:'M21 12a9 9 0 1 0-9 9 9 9 0 0 0 9-9ZM3 12h18M12 3q-8 9 0 18 8-9 0-18Z',
+  grip:'M9 6h.1M9 12h.1M9 18h.1M15 6h.1M15 12h.1M15 18h.1', next:'m14 5 7 7-7 7M3 12h18'
+};
+const ico = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${['more','grip'].includes(name) ? 3 : 1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+const esc = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+function btn(action, label, icon, cls = '', disabled = false, tip = '') {
+  return `<button type="button" class="${cls}" data-action="${action}" ${disabled ? 'disabled' : ''} aria-label="${esc(tip||label)}" ${tip ? `title="${esc(tip)}"` : ''}>${icon ? ico(icon) : ''}${label ? `<span>${esc(label)}</span>` : ''}</button>`;
+}
+const ib = (action, icon, label, disabled = false) => btn(action,'',icon,'bare square',disabled,label);
+const cached = (k,fallback) => {try {return localStorage.getItem('quiz.'+k) || fallback;} catch {return fallback;}};
+let lang = cached('ui','ru'), p, files, sel, editLang, drafts = [], draftId, warningList, urls = new Map();
+let db, saveTimer, editingKey = '', undo = [], redo = [], toastTimer, revision = 0, drag, writing = Promise.resolve();
+let draftState = 'saved', modalAction = '', previewRole = 'player';
+const t = (ru,en) => lang === 'ru' ? ru : en;
+const tr = (o,k=editLang) => o?.[k] || o?.[p?.fallback] || o?.ru || o?.en || '';
+const R = () => p.rounds[sel[0]], T = () => R().themes[sel[1]], Q = () => T().questions[sel[2]];
+const selection = (n=3) => [R(),T(),Q()][n-1];
+const point = (r,ti,qi) => r.final ? t('Финал','Final') : r.themes[ti].questions[qi].price;
+const currentState = () => ({p:structuredClone(p), files:new Map(files), sel:[...sel]});
+const counts = pack => pack.rounds.reduce((n,r) => n + r.themes.reduce((v,th) => v+th.questions.length, 0), 0);
+const formatDate = time => new Date(time).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const questionName = key => t(...Studio.types[key]);
+function notify(text) {
+  if (modal.open && $('#modal-error')) {
+    const error=$('#modal-error');
+    error.textContent=text; error.scrollIntoView({block:'nearest'});
+    return;
+  }
+  const toast = $('#toast');
+  toast.textContent = text; toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 4000);
+}
+function report(err) {
+  if (p && PackIO.isPictureWarning(err.message)) return issues();
+  console.error(err);
+  show(t('Не удалось выполнить действие','Something went wrong'), `<p>${esc(err.message || err)}</p>`);
+}
+async function busy(label, task) {
+  if (!$('#busy').hidden) return;
+  $('#busy span').textContent = label;
+  $('#busy').hidden=false;
+  try { await task(); } catch(err) { report(err); } finally { $('#busy').hidden=true; }
+}
+function release() {
+  urls.forEach(url=>URL.revokeObjectURL(url)); urls.clear();
+}
+function objectURL(key) {
+  if (!files.has(key)) return '';
+  if (!urls.has(key)) urls.set(key,URL.createObjectURL(files.get(key)));
+  return urls.get(key);
+}
+function storage() {
+  return new Promise((resolve,reject) => {
+    const req=indexedDB.open('jeopardy-packs-v3',1);
+    req.onupgradeneeded = () => {
+      req.result.createObjectStore('drafts', {keyPath:'key'});
+      req.result.createObjectStore('info', {keyPath:'key'});
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = req.onblocked = () => reject(req.error);
+  });
+}
+function persist(meta, doc) {
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(['info','drafts'],'readwrite');
+    const info=tx.objectStore('info'), store=tx.objectStore('drafts');
+    if(doc) {info.put(meta); store.put(doc);}
+    else {info.delete(meta.key); store.delete(meta.key);}
+    tx.oncomplete=resolve;
+    tx.onerror = tx.onabort = () => reject(tx.error);
+  });
+}
+function query(store, key) {
+  return new Promise((resolve,reject) => {
+    const s = db.transaction(store).objectStore(store);
+    const req = key ? s.get(key) : s.getAll();
+    req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error);
+  });
+}
+function autosave() {
+  clearTimeout(saveTimer);
+  draftState = db ? 'pending' : 'failed';
+  if(db) saveTimer=setTimeout(saveNow,420);
+}
+async function saveNow() {
+  clearTimeout(saveTimer);
+  if (!p || !db || draftState === 'saved') return;
+  const token=revision;
+  const meta={key:draftId,title:p.title, fallback:p.fallback, count:counts(p), time:Date.now(), rounds:p.rounds.length};
+  const doc=structuredClone({key:draftId,p,files:PackIO.draftFiles(activeFiles()),sel,warningList,editLang});
+  writing = writing.then(() => persist(meta,doc)).then(() => {
+    if(revision===token) draftState='saved';
+  }).catch((err) => {
+    console.error(err); if(revision===token) draftState='failed';
+  });
+  await writing;
+  if (p && revision===token) status();
+}
+function activeFiles() {
+  const selected=new Map();
+  for (const r of p.rounds) for (const th of r.themes) for (const q of th.questions) {
+    for (const key of [q.image,q.audio]) if (files.has(key)) selected.set(key,files.get(key));
+  }
+  return selected;
+}
+function mark(key='') {
+  if (!key || key!==editingKey) {
+    undo.push(currentState()); if(undo.length>60)undo.shift();
+  }
+  editingKey=key; redo.length=0; revision++; autosave();
+}
+function travel(from, to) {
+  if(!from.length)return;
+  to.push(currentState()); const state=from.pop();
+  p=state.p; files=state.files; sel=state.sel;
+  revision++; editingKey=''; autosave(); render();
+}
+async function home() {
+  await saveNow();
+  if(p && draftState==='failed' && !confirm(t('Черновик не сохранён. Закрыть его без скачивания?', 'Draft could not be saved. Close it without downloading?'))) return;
+  if (db) {
+    try { drafts=(await query('info')).sort((a,b)=>b.time-a.time); }
+    catch { db=null; }
+  }
+  p=null; files=null; undo=[]; redo=[]; revision++; render();
+}
+function start(data, key = null) {
+  if(!Studio.structure(data.pack)) throw new Error(t('Неверная структура пака. Проверьте раунды, темы и вопросы.','Invalid pack structure. Check the rounds, themes and questions.'));
+  p=data.pack; files=data.files || new Map(); sel=data.sel || [0,0,0]; editLang=data.editLang || p.fallback;
+  // Picture warnings depend on the current draft, including after undo.
+  warningList=(data.warnings || []).filter(w=>!PackIO.isPictureWarning(w)); draftId=key || Studio.uid();
+  undo=[]; redo=[]; revision++; editingKey='';
+  autosave(); render();
+  if ((warningList.length && !key) || PackIO.pictureUsage(activeFiles()).over) issues();
+}
+async function openFile(file) {
+  if(!file)return;
+  await busy(t('Открываю пак…','Opening pack…'),async()=>{
+    const result=await PackIO.read(file);
+    if(p) {
+      await saveNow();
+      if(draftState==='failed' && !confirm(t('Текущий пак не сохранён. Открыть другой?', 'The current pack is unsaved. Open another?')))return;
+    }
+    start(result);
+  });
+}
+function header() {
+  const title=t('Своя игра','Jeopardy');
+  document.title= (p ? tr(p.title) : t('Редактор паков', 'Pack editor')) + ' · ' + title;
+  const logo=`<button class="brand" data-action="home" title="${t('Мои паки','My packs')}"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxwYXRoIGZpbGw9IiM3OWVjYzIiIGQ9Ik01IDNoMzBhMyAzIDAgMCAxIDMgM3YyMWEzIDMgMCAwIDEtMyAzSDIxTDEwIDM4di04SDVhMyAzIDAgMCAxLTMtM1Y2YTMgMyAwIDAgMSAzLTNaIi8+CjxwYXRoIGZpbGw9IiMwYjFiMjAiIGQ9Ik0xOSA3Yy01IDAtOCAzLTggN2g1cTAtMyAzLTN0MyAyYzAgMy01IDItNSA3aDVjMC0yIDUtMiA1LTcgMC00LTMtNi04LTZabS0yIDE1aDV2NGgtNXoiLz4KPC9zdmc+" alt=""><b>${title}</b></button>`;
+  const options=btn('language',lang.toUpperCase(),'globe','bare lang',false,t('Switch to English','Переключить на русский'))+ib('help','info',t('Справка','Help'));
+  bar.innerHTML=p ? `${logo}<i class="divide"></i>
+    <div class="doc-title"><button class="bare" data-action="settings"><b>${esc(tr(p.title))}</b>${ico('edit')}</button><small id="save-state"></small></div>
+    <div class="toolbar">${ib('undo','undo',t('Отменить','Undo')+' ⌘Z',!undo.length)}${ib('redo','redo',t('Повторить','Redo')+' ⇧⌘Z',!redo.length)}
+    <i class="divide"></i>${options}${btn('preview',t('Просмотр','Preview'),'eye','secondary compact')}
+    ${btn('export',t('Скачать .vrc.zip','Download .vrc.zip'),'save','primary compact')}</div>` :
+    `${logo}<i class="divide"></i><span class="subbrand">${t('Редактор паков','Pack editor')}</span><div class="toolbar">${options}</div>`;
+}
+function landing() {
+  const items = drafts.map(d=>`<div class="draft">
+    <button class="draft-title" data-action="draft:${d.key}"><i>${ico('pack')}</i>
+    <span><b>${esc(tr(d.title,lang))}</b><small>${t('Раундов','Rounds')} ${d.rounds} · ${t('Вопросов','Questions')} ${d.count}</small></span></button>
+    <time>${formatDate(d.time)}</time>${ib('removeDraft:'+d.key,'delete',t('Удалить черновик','Delete draft'))}
+    </div>`).join('');
+  app.innerHTML=`<div class="library">
+    <div class="library-head"><div><h1>${t('Мои паки','My packs')}</h1>
+    <p>${t('Создавайте игры для своей компании и редактируйте готовые паки.','Create games for your friends or edit an existing pack.')}</p></div>
+    ${btn('new', t('Новый пак','New pack'),'add','primary')}</div>
+    <div class="start-cards">
+      <section class="drop-open" data-drop="pack">
+        <div class="file-icon">${ico('open')}</div>
+        <h2>${t('Открыть пак','Open a pack')}</h2>
+        <p>${t('Перетащите сюда .siq или .vrc.zip','Drop a .siq or .vrc.zip file here')}</p>
+        ${btn('open',t('Выбрать файл','Choose a file'),'','secondary')}
+      </section>
+      <section class="example">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMzAwIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9InBsaW50aCIgeDI9IjAuOSIgeTI9IjAuNiI+PHN0b3Agc3RvcC1jb2xvcj0iIzU0NDdhZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI0MTk2NyIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImN1cCIgeDI9IjAuOTQiIHkyPSIwLjIzIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmNWI0Ii8+PHN0b3Agb2Zmc2V0PSIuNDQiIHN0b3AtY29sb3I9IiNmZmM4NTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmMjhhMzYiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwLjI0IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E0OTdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc0NjNlYiIgc3RvcC1vcGFjaXR5PSIuMSIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPGNpcmNsZSBjeD0iMTgxIiBjeT0iMTQwIiByPSIxMTUiIGZpbGw9InVybCgjc2t5KSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNjZWNhZmYiIHN0cm9rZS1vcGFjaXR5PSIuMjQiPjxjaXJjbGUgY3g9IjE4MSIgY3k9IjE0MCIgcj0iMTIzIi8+PGNpcmNsZSBjeD0iMTgxIiBjeT0iMTQwIiByPSIxNDUiLz4KPGVsbGlwc2UgY3g9IjE3NiIgY3k9IjE0MyIgcng9IjE2NSIgcnk9IjQxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMzQgMTc2IDE0MykiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9nPgo8cGF0aCBkPSJNNTYgMjcycTAtMjQgMTIzLTI0dDEyNCAyNHY0NUg1NloiIGZpbGw9InVybCgjcGxpbnRoKSIvPjxlbGxpcHNlIGN4PSIxNzkiIGN5PSIyNzIiIHJ4PSIxMjMiIHJ5PSIyNCIgZmlsbD0iIzkyODNmNSIvPgo8cGF0aCBkPSJNOTMgMjM2cTAtMTggODYtMTh0ODYgMTh2MzFxMCAxNy04NiAxN3QtODYtMTdaIiBmaWxsPSJ1cmwoI3BsaW50aCkiLz48ZWxsaXBzZSBjeD0iMTc5IiBjeT0iMjM2IiByeD0iODYiIHJ5PSIxNyIgZmlsbD0iI2M2YmNmZiIvPjxlbGxpcHNlIGN4PSIxNzkiIGN5PSIyMzgiIHJ4PSI2OSIgcnk9IjEyIiBmaWxsPSIjNzY2NmQ2Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDEwIDE4MCAxNDApIHRyYW5zbGF0ZSgtNCAtMTApIj4KIDxnIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNjdXApIj48cGF0aCBkPSJNMTMwIDk0SDkzcTAgNTggNTQgNjJNMjMwIDk0aDM3cTAgNTgtNTQgNjIiLz48L2c+CiA8cGF0aCBkPSJNMTcwIDE1NWgyMGwtMyA0NSAyNiAxOWgtNjZsMjYtMTlaIiBmaWxsPSJ1cmwoI2N1cCkiLz4KIDxwYXRoIGQ9Ik0xNjkgMTU5aDIybC0yIDMwLTE4IDNaIiBmaWxsPSIjZWM4NDI3Ii8+CiA8cGF0aCBkPSJNMTIyIDcwaDExNnEwIDExMS01OCAxMTFUMTIyIDcwWiIgZmlsbD0idXJsKCNjdXApIi8+CiA8cGF0aCBkPSJNMTM0IDc1YzAgNTIgMTMgODMgNDAgOTUtMzUtNy00Ny01OC00Ny05NVoiIGZpbGw9IiNmZmY1YzMiLz4KIDxwYXRoIGQ9Ik0yMTcgNzZxLTIgNzctMzcgMTA0IDUyIDAgNTgtMTA0WiIgZmlsbD0iI2VmODIyYyIgb3BhY2l0eT0iLjgiLz4KIDxyZWN0IHg9IjExNCIgeT0iNjEiIHdpZHRoPSIxMzIiIGhlaWdodD0iMTkiIHJ4PSI5IiBmaWxsPSIjZmZkZDcwIi8+PGVsbGlwc2UgY3g9IjE4MCIgY3k9IjYzIiByeD0iNjUiIHJ5PSI4IiBmaWxsPSIjZmZmN2MwIi8+CiA8cGF0aCBkPSJtMTgwIDkxIDggMTcgMjAgMy0xNCAxNCAzIDE5LTE3LTktMTcgOSAzLTE5LTE0LTE0IDIwLTNaIiBmaWxsPSIjZmZmOWRiIi8+CiA8cmVjdCB4PSIxNDMiIHk9IjIxNCIgd2lkdGg9Ijc0IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2ZmZTk5MSIvPgogPHBhdGggZD0iTTEzNyAyMjZxMC01IDUtNWg3NnE1IDAgNSA1bDUgMjJoLTk2WiIgZmlsbD0iIzIxMTc1NSIvPgogPHJlY3QgeD0iMTU4IiB5PSIyMjYiIHdpZHRoPSI0NCIgaGVpZ2h0PSIxNCIgcng9IjMiIGZpbGw9InVybCgjY3VwKSIvPgo8L2c+CjxwYXRoIGZpbGw9IiNmZmY5ZGYiIGQ9Im03NyAzOSA0IDE0IDE0IDQtMTQgNS00IDE0LTQtMTQtMTQtNSAxNC00Wm0xNzMgMTMzIDMgMTAgMTAgMy0xMCAzLTMgMTAtMy0xMC0xMC0zIDEwLTNaTTIwNCAyMmwyIDcgOCAyLTggMi0yIDctMi03LTctMiA3LTJaIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc1ZjRjMSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJtNjEgMTYyLTggMTIgMTMgNC03IDExbTIwNC0xMzQgOS0xMSA2IDggOS0xMiIvPgo8cGF0aCBmaWxsPSIjZmZjMDU2IiBkPSJtNTIgOTktNiAxMC05LTQgNi0xMHptMjM1IDQ0LTYgMTAtOS00IDYtMTB6bS0xMyA2OCA4IDctNiA4LTgtN1oiLz4KPC9zdmc+" alt="">
+        <div class="eyebrow"><span class="pip"></span>${t('Демопак','Demo pack')}</div>
+        <h2>${esc(tr(SamplePack.title,lang))}</h2><p>${t('3 раунда · 28 вопросов','3 rounds · 28 questions')}</p>
+        ${btn('demo',t('Попробовать','Try demo'),'next','light')}
+      </section>
+    </div>
+    <div class="draft-head"><h2>${t('Черновики','Drafts')}</h2><span class="count">${drafts.length}</span></div>
+    <div class="drafts">${items || `<div class="empty">${ico('clock')}<b>${db ? t('Здесь появятся ваши паки','Your packs will appear here') : t('Автосохранение недоступно','Autosave unavailable')}</b>
+      <p>${db ? t('Изменения сохраняются в этом браузере автоматически.','Changes are saved automatically in this browser.') : t('Скачайте .vrc.zip перед закрытием страницы.','Download your .vrc.zip before closing this page.')}</p></div>`}</div>
+    <div class="footnote">${ico('shield')}${t('Редактор обрабатывает файлы в браузере. Паки остаются на вашем устройстве.','The editor processes packs in your browser. Your files stay on this device.')}</div>
+    </div>`;
+}
+
+function nav() {
+  const hasFinal=p.rounds.some(r=>r.final);
+  return `<nav><div class="section-title">${t('Раунды','Rounds')} <span>${p.rounds.length}</span></div>
+    ${p.rounds.map((r,i)=>`<div class="nav-item ${sel[0]===i?'active':''}" draggable="${!r.final}" data-move="round:${i}">
+      <button data-action="round:${i}"><i>${r.final?ico('trophy'):String(i+1).padStart(2,'0')}</i><span>${esc(tr(r.name))}</span></button>
+      ${ib('manage:1:'+i,'more',t('Настроить раунд','Edit round'))}</div>`).join('')}
+    ${btn('addRound', t('Раунд','Round'),'add','bare add-round',p.rounds.length>=16)}
+    ${!hasFinal?btn('addFinal',t('Финал','Final'),'trophy','bare add-round',p.rounds.length>=16):''}
+    <div class="nav-foot">${btn('settings',t('Свойства пака','Pack settings'),'edit','bare')}
+    ${btn('home',t('Мои паки','My packs'),'prev','bare')}</div></nav>`;
+}
+function board() {
+  const r=R();
+  const themes = r.themes.map((th,i)=>`<div class="theme">
+    <div class="theme-head" draggable="true" data-move="theme:${i}">
+      <button data-action="manage:2:${i}" title="${esc(tr(th.name))}">${esc(tr(th.name))}</button>
+      ${ib('manage:2:'+i,'more',t('Настроить тему','Edit theme'))}</div>
+    ${th.questions.map((q,j)=>`<button class="tile ${sel[1]===i&&sel[2]===j?'selected':''}" data-action="select:${i}:${j}" draggable="${!r.final}" data-move="question:${i}:${j}" title="${esc(tr(q.question) || t('Новый вопрос','New question'))}">
+      <b>${esc(point(r,i,j))}</b>
+      <span class="tile-text">${esc(tr(q.question)||t('Заполнить','Add text'))}</span>
+      <span class="tags">${q.type!=='standard'?ico(Studio.types[q.type][2]):''}${q.image?ico('image'):''}${q.audio?ico('audio'):''}</span>
+    </button>`).join('')}
+    ${r.final?'':btn('addQ:'+i,t('Вопрос','Question'),'add','addQ')}</div>`).join('');
+  return `<div class="board-heading"><div><div class="eyebrow">${r.final?t('Финал','Final'):t('Раунд ','Round ')+(sel[0]+1)}</div>
+    <h1>${esc(tr(r.name))}${ib('manage:1:'+sel[0],'edit', t('Настроить раунд','Edit round'))}</h1></div>
+    ${btn('addTheme',t('Тема','Theme'),'add','secondary')}</div>
+    <div class="scroller"><div class="board" style="--cols:${r.themes.length}">${themes}</div></div>
+    <div class="picture-tools" hidden><div id="picture-usage"></div>
+      ${btn('optimize',t('Оптимизировать все','Optimize all'),'shrink','secondary',false,t('Оптимизировать все картинки','Optimize all images'))}</div>
+    <div class="board-foot"><button data-action="issues" class="bare" id="health"></button><span id="stats"></span></div>`;
+}
+function field(key,label,value,opts={}) {
+  const {area=0, type='text', hint='', max=4096, min=0, required=false, placeholder='', focus=false}=opts;
+  const attrs=`data-field="${key}" placeholder="${esc(placeholder)}" ${focus?'autofocus':''} ${required?'required':''}`;
+  let input;
+  if (area) input=`<textarea rows="${area}" ${attrs} maxlength="${max}">${esc(value)}</textarea>`;
+  else input=`<input type="${type}" ${attrs} value="${esc(value)}" ${type==='number'?`min="${min}" max="${max}"`:`maxlength="${max}"`}>`;
+  return `<label><span>${esc(label)}</span>${input}${hint?`<small>${esc(hint)}</small>`:''}</label>`;
+}
+function select(key,label,choices,value,disabled=false) {
+  return `<label><span>${esc(label)}</span><select data-field="${key}" ${disabled?'disabled':''}>${choices.map(([id,text])=>`<option value="${esc(id)}" ${value===id?'selected':''}>${esc(text)}</option>`).join('')}</select></label>`;
+}
+function toggle(k,val,name) {
+  return `<label class="toggle"><input type="checkbox" data-field="${k}" ${val?'checked':''}><span>${esc(name)}</span></label>`;
+}
+function media(key, kind) {
+  const url=objectURL(key);
+  if (!url) return '';
+  return kind==='image' ? `<img class="attachment" src="${url}" alt="${t('Иллюстрация к вопросу','Question illustration')}">` :
+    `<audio class="attachment" src="${url}" controls preload="metadata"></audio>`;
+}
+function side() {
+  const q=Q(), k=editLang, final=R().final;
+  const txt=(obj)=>obj?.[k]||'', secret=q.secret || Studio.secret();
+  const secretBody=['gift','secret'].includes(q.type)?`<div class="secret-fields">
+    ${field('secret.theme',t('Скрытая тема','Secret theme'),txt(secret.theme),{placeholder:tr(T().name)})}
+    ${select('secret.selectionMode',t('Получатель','Recipient'),[
+      ['exceptCurrent',t('Другой игрок','Another player')],['any',t('Любой игрок','Any player')],['current',t('Выбирающий','Chooser')]],secret.selectionMode)}
+    <div class="trio">${['minimum','maximum','step'].map((key,i)=>field('secret.'+key,t(['Мин.','Макс.','Шаг'][i],['Min','Max','Step'][i]),secret[key],{type:'number',max:100000})).join('')}</div>
+    <small>${t('Три нуля — цены раунда. Шаг 0 — только границы диапазона.','Use all zeros for round prices. Step 0 offers the two endpoints.')}</small>
+    ${toggle('secret.publicPrice',secret.publicPrice,t('Объявить цену до передачи','Announce price before transfer'))}</div>`:'';
+  const actions=ib('manage:3:'+sel[2],'more',t('Действия с вопросом','Question actions'));
+  return `<div class="editor-title"><h2>${t('Вопрос','Question')} ${sel[2]+1}</h2><div class="toggle-lang">${['ru','en'].map(l=>btn('editLang:'+l,l.toUpperCase(),'',k===l?'active':'',false,t('Язык текста','Content language')+' · '+l.toUpperCase())).join('')}</div>${actions}</div>
+    <div class="props">
+      <div class="row wide">${select('type',t('Тип вопроса','Question type'),Object.keys(Studio.types).map(v=>[v,questionName(v)]),q.type,final)}
+      ${field('price',t('Цена','Value'),q.price,{type:'number',min:final?0:1,max:100000})}</div>
+      ${secretBody}
+      ${field('question',t('Текст вопроса','Question text'),txt(q.question),{area:4,placeholder:t('Введите вопрос','Enter the question')})}
+      <div class="answers">${q.answers.map((a,i)=>`<div class="answer">${field('answer.'+i,i?t('Вариант ','Alternative ')+i:t('Верный ответ','Correct answer'),txt(a),{area:2,placeholder:t('Введите ответ','Type the answer')})}${i?ib('dropAnswer:'+i,'delete',t('Удалить вариант','Remove alternative')):''}</div>`).join('')}
+        ${btn('addAnswer',t('Вариант ответа','Another accepted answer'),'add','link',q.answers.length>=16)}</div>
+      <div class="files"><label><span>${t('Вложения','Attachments')}</span></label>
+        <div class="row">${['image','audio'].map((kind,i)=>`<button data-action="attach:${kind}" data-drop="${kind}" class="attach">${ico(kind)}${t(['Картинка','Аудио'][i],['Image','Audio'][i])}</button>`).join('')}</div>
+        ${['image','audio'].filter(kind=>q[kind]).map(kind=>`<div class="file">${media(q[kind],kind)}<div><small>${esc(q[kind])}</small>${ib('detach:'+kind,'delete',t('Удалить вложение','Remove attachment'))}</div></div>`).join('')}
+      </div>
+      ${field('time',t('Время на ответ, с','Answer time, s'),q.time || '',{type:'number',min:5,max:120,placeholder:t('По настройке игры','Match default')})}
+      ${field('comment',t('Заметка для ведущего','Host note'),txt(q.comment),{area:2,placeholder:t('Пояснение или критерии зачёта','Explanation or judging criteria')})}
+    </div>`;
+}
+function mib(bytes) {
+  return (bytes/1048576).toLocaleString(lang==='ru'?'ru-RU':'en-US',{maximumFractionDigits:1,roundingMode:'ceil'});
+}
+function pictureMeter(usage) {
+  const label=t('Картинки','Images')+' · '+usage.count;
+  const value=mib(usage.peak)+' / '+mib(usage.limit)+t(' МиБ',' MiB');
+  const hint=t('Пиковая память при подготовке картинок в мире','Peak memory for preparing images in the world');
+  return `<div class="picture-meter ${usage.over?'over-limit':''}" title="${hint}">
+    <div>${ico('image')}<b>${label}</b><span>${value}</span></div>
+    <progress max="${usage.limit}" value="${Math.min(usage.peak,usage.limit)}" aria-label="${hint}" aria-valuetext="${value}"></progress></div>`;
+}
+function status() {
+  if(!p||!$('#health'))return;
+  const usage=PackIO.pictureUsage(activeFiles());
+  $('.picture-tools').hidden=!usage.count;
+  $('#picture-usage').innerHTML=usage.count?pictureMeter(usage):'';
+  const info=Studio.inspect(p,files,t), n=info.errors.length+Number(usage.over), warnings=warningList.length;
+  const el=$('#health');
+  el.classList.toggle('bad',!!n);el.classList.toggle('caution',!n&&!!warnings);
+  el.innerHTML=ico(n||warnings?'warn':'checkCircle')+(n?t('Ошибки · ','Errors · ')+n:warnings?t('Замечания · ','Warnings · ')+warnings:t('Проверено','Validated'));
+  const languages=info.fields && info.fields===info.translated ? 'RU + EN' : p.fallback.toUpperCase();
+  $('#stats').textContent=languages+'  ·  '+t('Тем ','Themes ')+info.themes+'  ·  '+t('Вопросов ','Questions ')+info.questions+'  ·  '+t('Вложений ','Files ')+info.used.size;
+  $('#save-state').textContent=draftState==='failed'?t('Черновик не сохранён','Draft not saved'):draftState==='pending'?t('Сохраняю…','Saving…'):t('Сохранено в браузере','Saved locally');
+  $('[data-action="undo"]').disabled=!undo.length;
+  $('[data-action="redo"]').disabled=!redo.length;
+  const errors=new Set(info.errors.filter(e=>e.path[0]===sel[0]&&e.path.length===3).map(e=>'select:'+e.path.slice(1).join(':')));
+  for(const tile of app.querySelectorAll('.tile'))tile.classList.toggle('invalid',errors.has(tile.dataset.action));
+}
+function render(reset=false) {
+  const capture = el => el ? [el.scrollLeft,el.scrollTop] : [0,0];
+  const scroll=capture($('.scroller')), pos=capture($('.props')), navScroll=capture($('nav'));
+  document.documentElement.lang=lang;
+  document.body.classList.toggle('editing',!!p);
+  release(); header();
+  if(!p) { landing();return; }
+  app.innerHTML=`${nav()}<div class="work">${board()}</div><aside>${side()}</aside>`;
+  status();
+  $('.scroller').scrollTo(...scroll);
+  $('nav').scrollTo(...navScroll);
+  if(!reset)$('.props').scrollTo(...pos);
+}
+
+function show(title,html,action='',confirmLabel='',wide=false) {
+  modalAction=action;
+  modal.className=wide?'wide-modal':'';
+  const cancel=action==='optimize'?t('Закрыть','Close'):t('Отмена','Cancel');
+  modal.innerHTML=`<div class="modal-head"><h2 id="modal-title">${esc(title)}</h2>${ib('close','close',t('Закрыть','Close'))}</div>
+    <div class="modal-body">${html}<div id="modal-error" role="alert"></div></div>${action?`<div class="modal-foot">${btn('close',cancel,'','bare')+btn('confirm',confirmLabel||t('Готово','Done'),'',action.startsWith('delete')?'danger':'primary')}</div>`:''}`;
+  if(!modal.open)modal.showModal();
+  modal.querySelector('[autofocus]')?.focus();
+}
+const read=k=>modal.querySelector('[data-field="'+k+'"]').value.trim();
+function langSelect(value) {
+  return select('fallback',t('Основной язык пака','Pack language'),[['ru','Русский'],['en','English']],value);
+}
+function newPack() {
+  const size=(n,label,limit)=>field(n,label,1,{type:'number',min:1,max:limit});
+  show(t('Новый пак','New pack'), field('title',t('Название','Title'),'',{focus:true,required:true,placeholder:t('Например, «Вечер пятницы»','For example, Friday night')})+
+    langSelect(lang)+`<div class="row">${size('width',t('Тем в раунде','Themes per round'),128)}
+    ${size('height',t('Вопросов в теме','Questions per theme'),512)}</div>
+    <small>${t('Можно добавить раунды и изменить сетку во время работы.','Add more rounds and change the grid at any time.')}</small>`,'new',t('Создать пак','Create pack'));
+}
+function bilingual(k,label,o,area=0) {
+  return `<div class="row">${['ru','en'].map(l=>field(k+l,label+' · '+l.toUpperCase(),o?.[l],{area,focus:l===editLang&&k!=='description'})).join('')}</div>`;
+}
+function localized(k) {
+  return Object.fromEntries(['ru','en'].filter(l=>read(k+l)).map(l=>[l,read(k+l)]));
+}
+function settings() {
+  show(t('Свойства пака','Pack settings'), bilingual('title',t('Название','Title'),p.title)+langSelect(p.fallback)+
+    bilingual('description',t('Описание','Description'),p.description,3)+field('id',t('ID пака','Pack ID'),p.id,{max:64,hint:t('Латинские буквы, цифры, точка, дефис или подчёркивание.','Use letters A–Z, digits, dot, dash or underscore.')}),
+    'settings',t('Применить','Apply'),true);
+}
+function group(level) {
+  return level===1 ? p.rounds : level===2 ? R().themes : T().questions;
+}
+function manage(level,i) {
+  sel[level-1]=i; sel.fill(0,level); render(true);
+  const item=selection(level), arr=group(level);
+  const title=t(['','Раунд','Тема','Вопрос'][level],['','Round','Theme','Question'][level]);
+  const fixed=level===1&&R().final;
+  const max=arr.length - 1 - (level===1 && arr.at(-1).final?1:0);
+  const rename=level===3?field('id',t('ID вопроса','Question ID'),Q().id,{max:64}):bilingual('name',title,item.name);
+  show(title,rename+`<div class="organize">
+    ${ib('move:'+level+':-1',level===2?'left':'up',t('Раньше','Earlier'),!i||fixed)}
+    ${ib('move:'+level+':1',level===2?'right':'down',t('Позже','Later'),i>=max)}
+    ${btn('duplicate:'+level,t('Копия','Duplicate'),'copy','secondary',fixed || level===3&&R().final || level===1&&arr.length>=16 || level===2&&arr.length>=128 || level===3&&arr.length>=512)}
+    ${btn('delete:'+level,t('Удалить','Delete'),'delete','danger-soft',arr.length===1)}
+    </div>`,'rename:'+level);
+}
+function issues() {
+  const {errors:list, translated, fields}=Studio.inspect(p,files,t);
+  const progress=translated>0 && translated<fields ?
+    '<p class="warning">'+t('В мире пока доступен только основной язык. Переведите названия, вопросы, ответы и заметки. Готово полей ',
+      'Only the main language is available in the world. Translate names, questions, answers and notes. Fields translated ')+translated+' / '+fields+'</p>':'';
+  const rows=list.map(({path:a,text})=>{
+    const r=p.rounds[a[0]], th=r?.themes[a[1]];
+    const suffix=[r?tr(r.name):tr(p.title),th?tr(th.name):'',a.length===3?'№ '+(a[2]+1):''].filter(Boolean).join(' / ');
+    return `<button class="issue" data-action="locate:${a.join(':')}">${ico('warn')}<span><small>${esc(suffix)}</small>${esc(text)}</span>${ico('right')}</button>`;
+  });
+  const warnings=warningList.length?`<h3>${t('Адаптация при импорте','Changes during import')}</h3>
+    ${warningList.map(w=>`<p class="warning">${esc(w)}</p>`).join('')}`:'';
+  const usage=PackIO.pictureUsage(activeFiles());
+  if (usage.over) {
+    const note=t('Мир загружает все картинки в память заранее. Редактор уменьшит крупные изображения во всех раундах и сохранит пропорции. Изменения можно отменить одним действием.',
+      'The world loads all images into memory in advance. The editor will resize large images in every round, keeping their proportions. You can undo this in one step.');
+    const other=rows.join('')+progress+warnings;
+    const details=other?`<details class="more-issues"><summary>${t('Другие замечания','Other issues')}</summary>${other}</details>`:'';
+    show(t('Картинкам нужно больше 64 МиБ','Images need more than 64 MiB'),
+      pictureMeter(usage)+'<p>'+note+'</p>'+details,'optimize',t('Оптимизировать все','Optimize all'));
+    return;
+  }
+  show(t('Проверка пака','Pack check'),(rows.join('')||`<div class="valid">${ico('checkCircle')}${t('Вопросы заполнены. Можно скачать .vrc.zip.','Questions are ready. Download the .vrc.zip to play.')}</div>`)+progress+warnings);
+}
+function preview() {
+  const q=Q(), host=previewRole==='host';
+  const name=tr(q.secret?.theme)||tr(T().name);
+  const title=`<div class="switch">${btn('role:player',t('Игрок','Player'),'users',!host?'active':'')+btn('role:host',t('Ведущий','Host'),'eye',host?'active':'')}</div>`;
+  show(t('Просмотр вопроса','Preview question'),title+`<div class="stage">
+    <strong>${esc(name)} · ${esc(point(R(),sel[1],sel[2]))}</strong>
+    <div class="clue ${q.image?'illustrated':''}"><p>${esc(tr(q.question) || t('Текст вопроса','Question text'))}</p>${media(q.image,'image')}</div>
+    ${media(q.audio,'audio')}<div class="stage-note">${esc(questionName(q.type))} ${q.time?' · '+esc(q.time)+t(' с',' s'):''}</div></div>
+    ${host?`<div class="solution"><b>${t('Верные ответы','Accepted answers')}</b>
+      <p>${esc(q.answers.map(a=>tr(a)).join(' / '))}</p><small>${esc(tr(q.comment))}</small></div>`:''}
+    <div class="preview-foot">${btn('pq:-1',t('Назад','Back'),'left','bare',!sel[2])}
+    <small>${sel[2]+1} / ${T().questions.length}</small>${btn('pq:1',t('Далее','Next'),'right','bare',sel[2]===T().questions.length-1)}</div>`,'','',true);
+}
+function help() {
+  show(t('Как это работает','Quick guide'),`<div class="help">
+    <h3>01 · ${t('Создайте или откройте пак','Create or open a pack')}</h3>
+    <p>${t('Откройте .vrc.zip или .siq из SIGame. Оригинал останется без изменений. Проверьте предупреждения об адаптации сценариев и медиа.','Open a .vrc.zip or a .siq file from SIGame. The original file stays intact. Review any warnings about imported scripts and media.')}</p>
+    <h3>02 · ${t('Заполните сетку','Fill in the board')}</h3>
+    <p>${t('Нажмите на ячейку, чтобы изменить вопрос, или на название темы для её настройки. Перетаскивайте раунды, темы и вопросы. Для перевода переключайте RU и EN рядом с номером вопроса. В финале на каждую тему приходится один вопрос.','Select a cell to edit it or click a theme name to change it. Drag rounds, themes or questions to move them. Switch RU and EN beside the question number to translate. The final has one question per theme.')}</p>
+    <h3>03 · ${t('Проверьте и скачайте пак','Check and download')}</h3>
+    <p>${t('Внизу сетки откройте проверку. В паке может быть до 16 раундов, 128 тем, 512 вопросов и 126 вложений. Максимальная длительность аудио — 60 секунд.',
+      'Check the status below the grid. A pack can contain up to 16 rounds, 128 themes, 512 questions and 126 attachments. Each audio clip can be up to 60 seconds long.')}</p>
+    <p>${t('Нажмите «Скачать .vrc.zip». Редактор покажет размер файла и сколько картинок нужно уменьшить, чтобы уложиться в лимит 32 МиБ и доступную память. Картинки в черновике не изменятся. Чтобы продолжить работу на другом устройстве, откройте там скачанный файл.',
+      'Choose Download .vrc.zip to check the file size and how many images will be resized to fit 32 MiB and the memory budget. Your draft keeps the original images. To continue editing on another device, open the downloaded file there.')}</p>
+    <h3>04 · ${t('Загрузите в мир','Play in VRChat')}</h3>
+    <p>${t('Разместите файл .vrc.zip по прямой HTTPS-ссылке без авторизации. На пульте ведущего откройте «Загрузить пак» и вставьте ссылку. Редактор не публикует ваши файлы.',
+      'Host the .vrc.zip at a direct public HTTPS address. On the host console, select Load pack and paste the link. The editor never publishes your files.')}</p></div>`);
+}
+function refocus() {
+  render(true);
+  const tile=$('.tile.selected');
+  if(tile)tile.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function spliceSelection(level,index) {
+  const arr=group(level);
+  const [moved]=arr.splice(sel[level-1],1);
+  arr.splice(index,0,moved); sel[level-1]=index;
+}
+function apply() {
+  const [op,n]=modalAction.split(':'), level=Number(n);
+  if(op==='new') {
+    const w=Number(read('width')), h=Number(read('height')), name=read('title');
+    if(!name || ![w,h].every(Number.isInteger) || w<1 || w>128 || h<1 || w*h>512) {
+      notify(t('Укажите название, от 1 до 128 тем и от 1 до 512 вопросов в сумме','Enter a title, 1–128 themes and 1–512 questions in total'));return;
+    }
+    const pack=Studio.blank(read('fallback'),name,w,h);modal.close();start({pack});return;
+  }
+  if(op==='deleteDraft') {
+    modal.close();persist({key:n},null).then(home).catch(report);return;
+  }
+  if(op==='settings' || op==='rename') {
+    if (op==='settings'||level===3) {
+      const id=read('id');
+      if(!/^[A-Za-z0-9._-]{1,64}$/.test(id)) {notify(t('Проверьте ID','Check the ID'));return;}
+    }
+    if ((op==='settings' && !localized('title')[read('fallback')]) ||
+        (op==='rename'&&level!==3&&!localized('name')[p.fallback])) {
+      notify(t('Нужно название на основном языке','A name in the pack language is required'));return;
+    }
+  }
+  if (op==='rename') {
+    const unchanged=level===3 ? Q().id===read('id') : ['ru','en'].every(l=>(selection(level).name[l]||'')===read('name'+l));
+    if (unchanged) { modal.close();refocus();return; }
+  }
+  mark();
+  if(op==='delete') {
+    const arr=group(level);arr.splice(sel[level-1],1);
+    sel[level-1]=Math.min(arr.length-1,sel[level-1]);sel.fill(0,level);
+    files=activeFiles();
+  } else if(op==='settings') {
+    p.id=read('id');p.title=localized('title');p.fallback=read('fallback');
+    const desc=localized('description');
+    if(Object.keys(desc).length)p.description=desc;else delete p.description;
+  } else if(op==='rename') {
+    if(level===3)Q().id=read('id');else selection(level).name=localized('name');
+  }
+  modal.close(); refocus();
+}
+
+function room(extraThemes, extraQuestions) {
+  const themes = p.rounds.reduce((n,r)=>n+r.themes.length,0);
+  if (themes + extraThemes <= 128 && counts(p) + extraQuestions <= 512) return true;
+  notify(t('Во всём паке может быть до 128 тем и 512 вопросов','The entire pack can contain up to 128 themes and 512 questions'));
+  return false;
+}
+function duplicate(level) {
+  const arr=group(level);
+  const added=level===1 ? R().themes : level===2 ? [T()] : [];
+  if (!room(added.length, level===3 ? 1 : added.reduce((n,th)=>n+th.questions.length,0)))return;
+  const c=structuredClone(selection(level));
+  let j=sel[level-1]+1;
+  mark();
+  if (level===3)c.id=Studio.uid();
+  else {
+    for(const key of ['ru','en'])if(c.name[key])c.name[key]+=key==='ru'?' · копия':' · copy';
+    for(const th of level===1?c.themes:[c])for(const q of th.questions)q.id=Studio.uid();
+  }
+  arr.splice(j,0,c);sel[level-1]=j;modal.close();refocus();
+}
+function update(event) {
+  const el=event.target;
+  const key=el.dataset.field;
+  if(!key||!p||modal.open)return;
+  mark(key);
+  const q=Q(), val=el.value, k=editLang;
+  function setText(holder,prop) {
+    holder[prop]??={};
+    if(val.trim()) holder[prop][k]=val;
+    else {
+      delete holder[prop][k];
+      if(!Object.keys(holder[prop]).length && ['comment','theme'].includes(prop))delete holder[prop];
+    }
+  }
+  const [field,child]=key.split('.');
+  if(field==='type') {
+    q.type=val;
+    if(val==='secret'||val==='gift') q.secret??=Studio.secret();else delete q.secret;
+    if(val==='gift'){
+      for(const l of ['ru','en']) if(l===p.fallback||l===k) {
+        q.question[l] ||= l==='ru'?'Бонус игроку':'Player bonus';
+        q.answers[0][l] ||= '—';
+      }
+    }
+    render();return;
+  }
+  if(field==='price')q.price=val===''?null:Number(val);
+  if(field==='time'){if(!val)delete q.time;else q.time=Number(val);}
+  if(field==='question'||field==='comment')setText(q,field);
+  if(field==='answer')setText(q.answers, Number(child));
+  if(field==='secret'){
+    q.secret??=Studio.secret();
+    if(child==='theme')setText(q.secret,'theme');
+    else if(child==='selectionMode')q.secret[child]=val;
+    else if(child==='publicPrice')q.secret[child]=el.checked;
+    else q.secret[child]=Number(val);
+  }
+  const tile=$('.tile.selected');
+  tile.querySelector('b').textContent=point(R(),sel[1],sel[2]);
+  tile.querySelector('.tile-text').textContent=tr(q.question)||t('Заполнить','Add text');
+  tile.title=tr(q.question)||t('Новый вопрос','New question');
+  status();
+}
+async function attach(file,kind){
+  if(!file || !p)return;
+  const target=Q();
+  await busy(t('Подготовка вложения…','Preparing media…'),async()=>{
+    const result=await PackIO.prepare(file,kind,file.name);
+    if(!p||target!==Q())return;
+    const name=kind+'s/'+Studio.uid()+'.'+result.extension;
+    mark();files.set(name,result.blob);target[kind]=name;
+    files=activeFiles();render();
+    if(kind==='image' && PackIO.pictureUsage(files).over)issues();
+  });
+}
+async function optimize() {
+  if(modal.open)modal.close();
+  const input=activeFiles(), before=PackIO.pictureUsage(input), token=revision;
+  const label=t('Оптимизация картинок','Optimizing images');
+  await busy(label,async()=>{
+    const result=await PackIO.optimizePictures(input,(done,total)=>{
+      $('#busy span').textContent=label+' · '+done+' / '+total;
+    });
+    if(token!==revision)return;
+    if(!result.changed) {
+      notify(t('Все картинки уже оптимизированы.','All images are already optimized.'));
+      return;
+    }
+    mark(); files=result.files; render();
+    notify(t('Оптимизировано ','Optimized ')+result.changed+t(' из ',' of ')+before.count+' · '+
+      mib(before.peak)+' → '+mib(result.usage.peak)+t(' МиБ',' MiB'));
+  });
+}
+async function prepareDownload() {
+  if(Studio.inspect(p,files,t).errors.length){issues();return;}
+  await busy(t('Расчёт размера…','Estimating size…'),async()=>{
+    const plan=await PackIO.fastPlan(p,activeFiles());
+    const note=plan.resized ? t('Будет уменьшено картинок · ','Images to resize · ')+plan.resized+' / '+plan.pictures :
+      t('Все картинки сохранят исходное разрешение.','All images keep their original resolution.');
+    const warnings=warningList.length?'<p class="warning">'+t('В копию попадут изменения, внесённые при импорте. Замечаний · ',
+      'The play copy includes changes made during import. Warnings · ')+warningList.length+'</p>':'';
+    show(t('Пак для VRChat','Pack for VRChat'),
+      '<div class="fast-summary"><b>'+mib(plan.size)+t(' МиБ из 32',' of 32 MiB')+'</b><small>.vrc.zip</small>'+
+      '<progress max="33554432" value="'+plan.size+'"></progress><p>'+note+'</p></div>'+
+      '<p>'+t('Скачанный файл можно открыть здесь для редактирования. В черновике сохранятся исходные картинки.',
+        'Open the downloaded file here to edit it again. Your draft keeps the original images.')+'</p>'+
+      '<p>'+t('Для игры разместите файл по прямой HTTPS-ссылке без авторизации. Вставьте её в «Загрузить пак» на пульте ведущего.',
+        'For play, host the file at a direct public HTTPS address. Select Load pack on the host console and paste the link.')+'</p>'+warnings,
+      'download',t('Скачать .vrc.zip','Download .vrc.zip'));
+  });
+}
+async function download() {
+  const label=t('Подготовка для VRChat','Preparing for VRChat');
+  await busy(label,async()=>{
+    const blob=await PackIO.writeFast(await PackIO.fastPlan(p,activeFiles()),(done,total)=>{
+      $('#busy span').textContent=label+' · '+done+' / '+total;
+    });
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=(tr(p.title,p.fallback).trim().replace(/[\\/:*?"<>|]/g,'-').slice(0,100)||p.id)+'.vrc.zip';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    await saveNow();
+    notify(t('Пак готов · ','Pack ready · ')+mib(blob.size)+t(' МиБ',' MiB'));
+  });
+}
+async function action(key) {
+  const [op,n,m]=key.split(':'), i=Number(n), j=Number(m);
+  switch(op) {
+    case 'language':
+      lang=t('en','ru');
+      try{localStorage.setItem('quiz.ui',lang);}catch{}
+      render();break;
+    case 'home':await home();break;
+    case 'new': newPack();break;
+    case 'open':$('#open').click();break;
+    case 'demo':start({pack:structuredClone(SamplePack),editLang:lang});break;
+    case 'draft':{
+      await busy(t('Открываю черновик…','Opening draft…'),async()=>{
+        const data=await query('drafts',n);
+        if(!data)throw new Error(t('Черновик удалён в другой вкладке','Draft removed in another tab'));
+        await PackIO.restorePictures(data.files);
+        start({...data,pack:data.p,warnings:data.warningList},n);
+      });break;
+    }
+    case 'removeDraft':show(t('Удалить черновик?','Delete draft?'),`<p>${esc(tr(drafts.find(d=>d.key===n)?.title,lang))}</p>`,'deleteDraft:'+n,t('Удалить','Delete'));break;
+    case 'help':help();break;
+    case 'export':await prepareDownload();break;
+    case 'confirm':
+      if(modalAction==='optimize')await optimize();
+      else if(modalAction==='download'){modal.close();await download();}
+      else apply();
+      break;
+    case 'optimize':await optimize();break;
+    case 'close':modal.close();break;
+    case 'settings':settings();break;
+    case 'preview':previewRole='player';preview();break;
+    case 'role':previewRole=n;preview();break;
+    case 'pq':sel[2]+=i;refocus();preview();break;
+    case 'round':sel=[i,0,0];refocus();break;
+    case 'select':
+      sel[1]=i; sel[2]=j; render(true);
+      if(innerWidth<820)$('aside').scrollIntoView({block:'start'});
+      break;
+    case 'addRound':case 'addFinal':{
+      if (!room(1,1))break;
+      const final=op==='addFinal', at=p.rounds.length-(p.rounds.at(-1).final?1:0);
+      mark();p.rounds.splice(at,0,Studio.round(p.fallback,at+1,final));
+      sel=[at,0,0];refocus();manage(1,at);break;
+    }
+    case 'addTheme':
+      if (!room(1,1))break;
+      mark();sel[1]=R().themes.length;sel[2]=0;
+      R().themes.push(Studio.theme(p.fallback,sel[1]+1,R().final));
+      refocus();manage(2,sel[1]);break;
+    case 'addQ':{
+      const arr=R().themes[i].questions;
+      if (!room(0,1))break;
+      mark();sel[1]=i;sel[2]=arr.length;
+      arr.push(Studio.question(p.fallback,Math.min(100000,(arr.at(-1).price||0)+100),false));refocus();
+      $('[data-field="question"]').focus();break;
+    }
+    case 'manage':manage(i,j);break;
+    case 'move':mark();spliceSelection(i,sel[i-1]+j);modal.close();refocus();break;
+    case 'duplicate':duplicate(i);break;
+    case 'delete':show(t('Удалить выбранное?','Delete selection?'),`<p>${t('Вложенные вопросы тоже будут удалены. Действие можно отменить.','Nested questions will also be deleted. You can undo this action.')}</p>`,key,t('Удалить','Delete'));break;
+    case 'editLang':editLang=n;render();break;
+    case 'addAnswer':mark();Q().answers.push({[p.fallback]:''});render();$('[data-field="answer.'+(Q().answers.length-1)+'"]').focus();break;
+    case 'dropAnswer':mark();Q().answers.splice(i,1);render();break;
+    case 'attach':$('#'+n).click();break;
+    case 'detach':mark();delete Q()[n];files=activeFiles();render();break;
+    case 'undo':travel(undo,redo);break;
+    case 'redo':travel(redo,undo);break;
+    case 'issues':issues();break;
+    case 'locate':{
+      modal.close();
+      if(n===''){settings();break;}
+      const path=key.split(':').slice(1).map(Number);
+      sel=[...path,0,0].slice(0,3);refocus();
+      if(path.length<3)manage(path.length,path.at(-1));
+      else {$('aside').scrollIntoView({block:'nearest'}); $('[data-field="question"]').focus();}
+      break;
+    }
+  }
+}
+function reorder(from,to) {
+  const [kind,a,b]=from.split(':'), [target,x,y]=to.split(':');
+  if (kind!==target||from===to)return;
+  if (kind==='question' && (R().final||a!==x&&R().themes[a].questions.length===1)) {
+    notify(t('У каждой темы должен остаться вопрос','Keep one question in each theme'));return;
+  }
+  if(kind==='round' && (p.rounds[a].final||p.rounds[x].final))return;
+  mark();
+  if(kind==='question'){
+    const [item]=R().themes[a].questions.splice(Number(b),1);
+    R().themes[x].questions.splice(Number(y),0,item);sel[1]=Number(x);sel[2]=Number(y);
+  }else{
+    const level=kind==='round'?1:2;
+    sel[level-1]=Number(a);spliceSelection(level,Number(x));sel.fill(0,level);
+  }
+  refocus();
+}
+function clearDrop(){document.querySelectorAll('.over').forEach(el=>el.classList.remove('over'));}
+document.addEventListener('dragstart',e=>{
+  drag=e.target.closest('[data-move]')?.dataset.move;
+  if(drag){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag);}
+});
+document.addEventListener('dragend',()=>{drag=null;clearDrop();});
+document.addEventListener('dragover',e=>{
+  if(!drag&&!e.dataTransfer.types.includes('Files'))return;
+  e.preventDefault();clearDrop();
+  if(!modal.open)e.target.closest(drag?'[data-move]':'[data-drop]')?.classList.add('over');
+});
+document.addEventListener('dragleave',e=>e.target.closest('.over')?.classList.remove('over'));
+document.addEventListener('drop',e=>{
+  if(!drag&&!e.dataTransfer.files.length)return;
+  e.preventDefault();clearDrop();if(modal.open||!$('#busy').hidden)return;
+  if(drag){
+    const target=e.target.closest('[data-move]')?.dataset.move;
+    if(target)reorder(drag,target);drag=null;
+  }else{
+    const file=e.dataTransfer.files[0], kind=e.target.closest('[data-drop]')?.dataset.drop;
+    if(!p||kind==='pack'||/\.(siq|zip)$/i.test(file.name))openFile(file);
+    else if(kind)attach(file,kind);
+    else notify(t('Перетащите файл в поле вложения','Drop a file on an attachment button'));
+  }
+});
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-action]');
+  if(button&&!button.disabled)action(button.dataset.action).catch(report);
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.type!=='file')return;
+  const file=el.files[0];el.value='';
+  if(el.id==='open')openFile(file);else attach(file,el.id);
+});
+modal.addEventListener('close',()=>{ if (!modal.open) modal.replaceChildren(); });
+modal.addEventListener('input',()=>{ $('#modal-error').textContent=''; });
+app.addEventListener('input',update);
+app.addEventListener('focusout',()=>{editingKey='';});
+document.addEventListener('keydown',e=>{
+  if(modal.open){
+    if(e.key==='Enter'&&modalAction&&e.target.tagName==='INPUT'){e.preventDefault();apply();}
+    return;
+  }
+  if(!p||!$('#busy').hidden||!(e.metaKey||e.ctrlKey))return;
+  if(e.code==='KeyS'){e.preventDefault();prepareDownload();}
+  if(e.code==='KeyZ'){e.preventDefault();action(e.shiftKey?'redo':'undo').catch(report);}
+});
+window.addEventListener('pagehide',saveNow);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow();});
+window.addEventListener('beforeunload',e=>{
+  if(p&&draftState!=='saved'){saveNow();e.preventDefault();e.returnValue='';}
+});
+(async()=>{
+  try {db=await storage();} catch{db=null;}
+  await home();
+})().catch(report);
+})();
+</script>
+</body>
+</html>
