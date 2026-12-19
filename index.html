@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FUrg85sgOGG3oTfKuB3He5TDylYKjCJhbXCLfQTVDaY=' 'sha256-HZFW2X7c6YkNnBEVzrUKPKaf3bCE2QAGoEBZuSxNznA=' 'sha256-I0cajc0tlR8ouwgmsPinO//eUVkLNc0zqeSM75qLT80=' 'sha256-yHmEiCZjyH+Cwn7g3DlgeEDtnJvJRXN/ZBDuE7ccunI='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Своя игра · Редактор паков</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FUrg85sgOGG3oTfKuB3He5TDylYKjCJhbXCLfQTVDaY=' 'sha256-HZFW2X7c6YkNnBEVzrUKPKaf3bCE2QAGoEBZuSxNznA=' 'sha256-I0cajc0tlR8ouwgmsPinO//eUVkLNc0zqeSM75qLT80=' 'sha256-p4QnRIWtMNpIXs2iiOQpQSUsn8DwqBA9pmOtVSnFsgY='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Jeopardy · Pack editor</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxwYXRoIGZpbGw9IiM3OWVjYzIiIGQ9Ik01IDNoMzBhMyAzIDAgMCAxIDMgM3YyMWEzIDMgMCAwIDEtMyAzSDIxTDEwIDM4di04SDVhMyAzIDAgMCAxLTMtM1Y2YTMgMyAwIDAgMSAzLTNaIi8+CjxwYXRoIGZpbGw9IiMwYjFiMjAiIGQ9Ik0xOSA3Yy01IDAtOCAzLTggN2g1cTAtMyAzLTN0MyAyYzAgMy01IDItNSA3aDVjMC0yIDUtMiA1LTcgMC00LTMtNi04LTZabS0yIDE1aDV2NGgtNXoiLz4KPC9zdmc+">
   <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101219;--panel:#171a23;--soft:#212632;--line:#2c313f;--sub:#9fa8bd;--ink:#f3f5fb;--mint:#79ecc2;--mulberry:#b9a2ff;--gold:#ffce6c;--red:#ff917f;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -1561,7 +1561,7 @@ function btn(action, label, icon, cls = '', disabled = false, tip = '') {
 }
 const ib = (action, icon, label, disabled = false) => btn(action,'',icon,'bare square',disabled,label);
 const cached = (k,fallback) => {try {return localStorage.getItem('quiz.'+k) || fallback;} catch {return fallback;}};
-let lang = cached('ui','ru'), p, files, sel, editLang, drafts = [], draftId, warningList, urls = new Map();
+let lang = cached('ui','en'), p, files, sel, editLang, drafts = [], draftId, warningList, urls = new Map();
 let db, saveTimer, editingKey = '', undo = [], redo = [], toastTimer, revision = 0, drag, writing = Promise.resolve();
 let draftState = 'saved', modalAction = '', previewRole = 'player';
 const t = (ru,en) => lang === 'ru' ? ru : en;
