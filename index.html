@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IaZ9iFcGQWU5MOMQdSzweMMuGWannmf9m4wd84SI26U=' 'sha256-HZFW2X7c6YkNnBEVzrUKPKaf3bCE2QAGoEBZuSxNznA=' 'sha256-I0cajc0tlR8ouwgmsPinO//eUVkLNc0zqeSM75qLT80=' 'sha256-yHmEiCZjyH+Cwn7g3DlgeEDtnJvJRXN/ZBDuE7ccunI='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FUrg85sgOGG3oTfKuB3He5TDylYKjCJhbXCLfQTVDaY=' 'sha256-HZFW2X7c6YkNnBEVzrUKPKaf3bCE2QAGoEBZuSxNznA=' 'sha256-I0cajc0tlR8ouwgmsPinO//eUVkLNc0zqeSM75qLT80=' 'sha256-yHmEiCZjyH+Cwn7g3DlgeEDtnJvJRXN/ZBDuE7ccunI='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Своя игра · Редактор паков</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxwYXRoIGZpbGw9IiM3OWVjYzIiIGQ9Ik01IDNoMzBhMyAzIDAgMCAxIDMgM3YyMWEzIDMgMCAwIDEtMyAzSDIxTDEwIDM4di04SDVhMyAzIDAgMCAxLTMtM1Y2YTMgMyAwIDAgMSAzLTNaIi8+CjxwYXRoIGZpbGw9IiMwYjFiMjAiIGQ9Ik0xOSA3Yy01IDAtOCAzLTggN2g1cTAtMyAzLTN0MyAyYzAgMy01IDItNSA3aDVjMC0yIDUtMiA1LTcgMC00LTMtNi04LTZabS0yIDE1aDV2NGgtNXoiLz4KPC9zdmc+">
   <style>*{box-sizing:border-box}
@@ -376,6 +376,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
     while (end >= Math.max(0, data.length - 65557) &&
            (u32(end) !== 0x06054b50 || end + 22 + u16(end + 20) !== data.length)) end--;
     if (end < Math.max(0, data.length - 65557)) invalid();
+    if (!fromSiq && end !== data.length - 22) invalid();
     const count = u16(end + 10), start = u32(end + 16);
     if (count < 1 || count > 128) limit();
     if (u16(end + 4) || u16(end + 6) || u16(end + 8) !== count || start + u32(end + 12) !== end) invalid();
@@ -406,6 +407,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
       if (!fromSiq) {
         if (count < 2 || (i === 0 && name !== fastName) || (i === 1 && name !== 'pack.json')) unsupported();
         if (flags !== 0x800 || method !== 0 || !size || local !== expectedOffset ||
+            u16(pos + 30) || u16(pos + 32) || u16(local + 28) ||
             (i === 0 && size > 8192) || (i === 1 && size > MiB) ||
             (i > 1 && !name.endsWith('.raw') && !/\.wav$/i.test(name))) invalid();
         expectedOffset = offset + size;
