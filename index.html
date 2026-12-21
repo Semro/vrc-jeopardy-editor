@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FUrg85sgOGG3oTfKuB3He5TDylYKjCJhbXCLfQTVDaY=' 'sha256-HZFW2X7c6YkNnBEVzrUKPKaf3bCE2QAGoEBZuSxNznA=' 'sha256-I0cajc0tlR8ouwgmsPinO//eUVkLNc0zqeSM75qLT80=' 'sha256-p4QnRIWtMNpIXs2iiOQpQSUsn8DwqBA9pmOtVSnFsgY='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NR6afIj3uJuDoYaJNqqGtpejkiAgQd5uD0Dgr5w6R60=' 'sha256-HZFW2X7c6YkNnBEVzrUKPKaf3bCE2QAGoEBZuSxNznA=' 'sha256-ZTyKvs5aPQgJIFjrd9R00ZVQoxAMc30HVpAu85cKaMo=' 'sha256-nFL5JQXKN74+zFjQ6hPyDfQTiX9SpREzyKWhMUfZroY='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Jeopardy · Pack editor</title>
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxwYXRoIGZpbGw9IiM3OWVjYzIiIGQ9Ik01IDNoMzBhMyAzIDAgMCAxIDMgM3YyMWEzIDMgMCAwIDEtMyAzSDIxTDEwIDM4di04SDVhMyAzIDAgMCAxLTMtM1Y2YTMgMyAwIDAgMSAzLTNaIi8+CjxwYXRoIGZpbGw9IiMwYjFiMjAiIGQ9Ik0xOSA3Yy01IDAtOCAzLTggN2g1cTAtMyAzLTN0MyAyYzAgMy01IDItNSA3aDVjMC0yIDUtMiA1LTcgMC00LTMtNi04LTZabS0yIDE1aDV2NGgtNXoiLz4KPC9zdmc+">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAyOCIgZmlsbD0iIzgyZWFjYiI+CiAgPHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIvPgogIDxyZWN0IHg9IjEyIiB5PSIyIiB3aWR0aD0iOCIgaGVpZ2h0PSI5IiByeD0iMS41Ii8+CiAgPHJlY3QgeD0iMjMiIHk9IjIiIHdpZHRoPSI4IiBoZWlnaHQ9IjkiIHJ4PSIxLjUiLz4KICA8cmVjdCB4PSIxIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIgZmlsbD0iI2ZmY2U4MCIvPgogIDxyZWN0IHg9IjIzIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIvPgo8L3N2Zz4K">
   <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101219;--panel:#171a23;--soft:#212632;--line:#2c313f;--sub:#9fa8bd;--ink:#f3f5fb;--mint:#79ecc2;--mulberry:#b9a2ff;--gold:#ffce6c;--red:#ff917f;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
 body,h1,h2,h3,p{margin:0}
@@ -35,8 +35,8 @@ small{font-size:12px;line-height:1.45}
 .link svg{width:16px;height:16px}
 .danger,.danger-soft{color:var(--red);background:#ff917f10}.danger{background:#f29285;color:#40170e}
 #bar{height:74px;padding:0 clamp(20px,4.4vw,86px);background:#14171f;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:21px}
-.brand{font-size:19px;letter-spacing:-.04em;padding:0;gap:11px;white-space:nowrap}
-.brand img{width:34px;height:34px}.brand:hover{background:none;color:var(--mint)}
+.brand{font:720 22px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.5px;color:#edf5ff;padding:0;gap:12px;white-space:nowrap}
+.brand b{font-weight:inherit}.brand img{width:32px;height:28px}
 .divide{width:1px;height:25px;background:#353a49;flex-shrink:0}
 .subbrand{font-weight:500;color:#bdc4d6;font-size:15px}
 .toolbar,.doc-title button,.organize,.editor-title,.modal-head,.modal-foot,.preview-foot,.board-heading,.board-foot,.draft-head,.library-head,.draft,.draft-title,.nav-item,.footnote,.eyebrow,.toggle-lang,.switch{display:flex;align-items:center}
@@ -53,6 +53,7 @@ small{font-size:12px;line-height:1.45}
 .drop-open .file-icon{width:53px;height:53px;border-radius:16px;display:grid;place-items:center;background:#203933;color:var(--mint);margin-bottom:17px}
 .file-icon .icon{width:27px;height:27px}
 .start-cards p{margin-top:7px;font-size:14px}
+.drop-open small{margin-top:5px}
 .start-cards button{min-height:40px;margin-top:22px;padding:9px 18px;font-size:14px}
 .example{background:linear-gradient(112deg,#302964 0,#44368f 60%,#6856cd);box-shadow:inset 0 0 0 1px #ffffff18;isolation:isolate}
 .example img{position:absolute;height:auto;max-height:109%;width:54%;right:-2%;bottom:-1%;z-index:-1;pointer-events:none}
@@ -188,6 +189,9 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
 .fast-summary progress,.fast-summary p{grid-column:1/-1;width:100%}
 .fast-summary progress{height:6px;accent-color:var(--mint)}
 .fast-summary p{font-size:14px;color:var(--ink)}
+.size-warning{--tone:var(--gold);display:flex;gap:10px;padding:14px;border-radius:11px;background:#ffce6c0d;color:var(--tone);border:1px solid #ffce6c42}
+.size-warning.blocked{--tone:var(--red);background:#ff917f0d;border-color:#ff917f42}
+.size-warning p{font-size:14px;margin-top:6px;color:var(--ink)}
 .more-issues summary{cursor:pointer;color:var(--gold);font-size:14px}
 .more-issues summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .more-issues>*+*{margin-top:12px}
@@ -259,7 +263,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
 }
 @media (max-width:580px){
   .editing .toolbar [data-action="export"] span{display:none}
-  #bar{height:61px;gap:8px;padding:0 13px}.brand{font-size:17px}.brand img{width:29px;height:29px}
+  #bar{height:61px;gap:8px;padding:0 13px}.brand{font-size:18px;gap:9px}.brand img{width:28px;height:auto}
   .divide,.subbrand,.editing [data-action="help"],#save-state{display:none}
   .editing #bar{padding:0 9px;gap:6px}
   .doc-title button{font-size:14px;gap:3px}
@@ -298,7 +302,9 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
 (() => {
   'use strict';
   const MiB = 1024 * 1024;
+  const worldZipLimit = 32 * MiB;
   const pictureBudget = 64 * MiB;
+  const vrcPathBytes = 240;
   const enc = new TextEncoder();
   const utf8 = new TextDecoder('utf-8', { fatal: true });
   const language = () => document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'ru';
@@ -327,26 +333,49 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
     return (crc ^ -1) >>> 0;
   }
 
+  function fileLabel(name) {
+    return name.length > 200 ? name.slice(0, 100) + '…' + name.slice(-96) : name;
+  }
+  function fileError(name, ru, en) {
+    throw new Error(fileLabel(name) + ' · ' + msg(ru, en));
+  }
+  const damaged = name => fileError(name,
+    'Повреждённая структура архива. Скачайте пак заново или создайте новую копию.',
+    'Invalid archive structure. Download the pack again or export a fresh copy.');
+
   // OPC escaping is applied exactly once. A plus sign in a filename is literal.
   function unescapePath(name) {
     try { return name.replace(/(?:%[0-9a-f]{2})+/gi, decodeURIComponent); }
-    catch { fail('Неверное имя в кодировке OPC.', 'Invalid OPC filename.'); }
+    catch { fileError(name, 'Переименуйте файл в исходном паке, используя UTF-8.',
+      'Invalid OPC filename. Rename this file in the original pack using UTF-8.'); }
   }
-  function checkPath(name, directory = false) {
-    const unsafe = path => /[\\:\x00-\x1f\x7f\ufffd]/.test(path) ||
-      path.split('/').some(part => !part || part === '.' || part === '..');
-    const file = directory && name.endsWith('/') ? name.slice(0, -1) : name;
-    if (!name || name !== name.trim() || enc.encode(name).length > 240 ||
-        unsafe(file) || unsafe(unescapePath(file))) {
-      fail('Недопустимый путь в архиве (до 240 байт UTF-8).', 'Unsafe ZIP path or name over 240 UTF-8 bytes.');
+
+  // SIQ names are only lookup keys. The output format requires stricter paths.
+  function safePath(name, fromSiq) {
+    if (!fromSiq && (name !== name.trim() || /[\\:]/.test(name))) return false;
+    if (/[\x00-\x1f\x7f\ufffd]/.test(name) || /^\s*[a-z]:/i.test(name)) return false;
+    return name.split(/[\\/]/).every(part => !['', '.', '..'].includes(part.trim()));
+  }
+  function validVrcPath(name) {
+    return enc.encode(name).length <= vrcPathBytes && safePath(name, false) && safePath(unescapePath(name), false);
+  }
+  function checkPath(name, fromSiq = false) {
+    const bytes = enc.encode(name).length;
+    if (!fromSiq && bytes > vrcPathBytes) {
+      fileError(name, 'Путь занимает ' + bytes + ' байт. Сократите его до 240 байт UTF-8.',
+        'ZIP path takes ' + bytes + ' bytes. Shorten it to 240 UTF-8 bytes.');
+    }
+    if (!safePath(name, fromSiq) || !safePath(unescapePath(name), fromSiq)) {
+      fileError(name, 'Недопустимый путь в архиве. Используйте относительный путь без «..» и служебных символов.',
+        'Unsafe ZIP path. Use a relative path without “..” or control characters.');
     }
   }
 
-  async function inflate(data, size) {
+  async function inflate(blob, size, name) {
     let stream;
     try { stream = new DecompressionStream('deflate-raw'); }
-    catch { fail('Для ZIP требуется современный браузер с Deflate.', 'Use a modern browser with raw Deflate support.'); }
-    const reader = new Blob([data]).stream().pipeThrough(stream).getReader();
+    catch { fileError(name, 'Для ZIP требуется современный браузер с Deflate.', 'Use a modern browser with raw Deflate support.'); }
+    const reader = blob.stream().pipeThrough(stream).getReader();
     const result = new Uint8Array(size);
     let pos = 0;
     try {
@@ -355,80 +384,156 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
         if (done) break;
         if (value.length > size - pos) {
           await reader.cancel();
-          invalid();
+          damaged(name);
         }
         result.set(value, pos);
         pos += value.length;
       }
-    } catch { invalid(); }
-    if (pos !== size) invalid();
+    } catch { damaged(name); }
+    if (pos !== size) damaged(name);
     return result;
   }
 
-  // Inspect the entire ZIP32 directory before allocating any output buffers.
-  async function unzip(file, fromSiq) {
-    if (file.size > 32 * MiB) limit();
-    const data = await bytesOf(file);
-    const view = viewOf(data);
-    const u16 = at => view.getUint16(at, true);
-    const u32 = at => view.getUint32(at, true);
-    let end = data.length - 22;
-    while (end >= Math.max(0, data.length - 65557) &&
-           (u32(end) !== 0x06054b50 || end + 22 + u16(end + 20) !== data.length)) end--;
-    if (end < Math.max(0, data.length - 65557)) invalid();
-    if (!fromSiq && end !== data.length - 22) invalid();
-    const count = u16(end + 10), start = u32(end + 16);
-    if (count < 1 || count > 128) limit();
-    if (u16(end + 4) || u16(end + 6) || u16(end + 8) !== count || start + u32(end + 12) !== end) invalid();
+  // Read only the ZIP32 trailer. Look farther back only for an SIQ comment.
+  async function zipDirectory(file, fromSiq) {
+    if (fromSiq && file.size > 256 * MiB) {
+      fileError(file.name, 'SIQ больше 256 МиБ. Разделите пак или удалите ненужные файлы.',
+        'SIQ exceeds 256 MiB. Split the pack or remove unused files.');
+    }
+    if (!fromSiq && file.size > worldZipLimit) {
+      fileError(file.name, 'Мир не загрузит .vrc.zip больше 32 МиБ. Уменьшите вложения или разделите пак.',
+        'This world cannot load a .vrc.zip over 32 MiB. Reduce the media size or split the pack.');
+    }
+    if (file.size < 22) damaged(file.name);
+    let tail = viewOf(await bytesOf(file.slice(-22))), pos = 0;
+    const isEnd = () => tail.getUint32(pos, true) === 0x06054b50 &&
+      pos + 22 + tail.getUint16(pos + 20, true) === tail.byteLength;
+    if (!isEnd() && fromSiq) {
+      tail = viewOf(await bytesOf(file.slice(-(22 + 65535))));
+      pos = tail.byteLength - 22;
+      while (pos > 0 && !isEnd()) pos--;
+    }
+    if (!isEnd()) damaged(file.name);
+    const count = tail.getUint16(pos + 10, true), start = tail.getUint32(pos + 16, true);
+    const end = file.size - tail.byteLength + pos;
+    if (fromSiq && count > 1024) {
+      fileError(file.name, 'В SIQ больше 1024 записей. Удалите ненужные файлы или разделите пак.',
+        'SIQ exceeds 1024 entries. Remove unused files or split the pack.');
+    }
+    if (!fromSiq && count > 128) limit();
+    if (!count || tail.getUint32(pos + 4, true) || tail.getUint16(pos + 8, true) !== count ||
+        start + tail.getUint32(pos + 12, true) !== end) damaged(file.name);
+    return {count, start, end};
+  }
+
+  // Validate every header, even for skipped media, without reading any payload.
+  async function zipEntries(file, fromSiq) {
+    const {count, start, end} = await zipDirectory(file, fromSiq);
     const entries = new Map();
-    let total = 0, pos = start, expectedOffset = 0;
+    const names = new TextDecoder('utf-8', {fatal:true, ignoreBOM:true});
+    let pos = start, expectedOffset = 0;
+    let directory = new Uint8Array(), base = start;
     for (let i = 0; i < count; i++) {
-      if (pos + 46 > end || u32(pos) !== 0x02014b50) invalid();
-      const flags = u16(pos + 8), method = u16(pos + 10), crc = u32(pos + 16);
-      const packed = u32(pos + 20), size = u32(pos + 24), n = u16(pos + 28);
-      const local = u32(pos + 42), next = pos + 46 + n + u16(pos + 30) + u16(pos + 32);
-      if (flags & ~0x080e || ![0, 8].includes(method) || u16(pos + 34) ||
-          (u16(pos + 40) & 0xf000) === 0xa000) {
-        fail('Нужен ZIP32 без пароля и ссылок, Store или Deflate.', 'Use unencrypted Store or Deflate ZIP32 without symlinks.');
+      if (pos + 46 > end) damaged(file.name);
+      // Bound the directory window even if each entry has a large comment or extra fields.
+      if (base + directory.length < Math.min(end, pos + 46 + 65535)) {
+        base = pos;
+        directory = await bytesOf(file.slice(base, Math.min(end, base + 128 * 1024)));
       }
-      total += size;
-      if (size > 16 * MiB || total > 64 * MiB) limit();
-      if (!n || n > 240 || next > end || local + 30 > start || u32(local) !== 0x04034b50 ||
-          flags !== u16(local + 6) || method !== u16(local + 8) || n !== u16(local + 26)) invalid();
-      const offset = local + 30 + n + u16(local + 28);
-      if (offset + packed > start || (!method && packed !== size)) invalid();
-      if (!(flags & 8) && (crc !== u32(local + 14) || packed !== u32(local + 18) || size !== u32(local + 22))) invalid();
-      const nameBytes = data.subarray(pos + 46, pos + 46 + n);
-      if (nameBytes.some((b, j) => data[local + 30 + j] !== b)) invalid();
-      const name = readText(nameBytes);
-      checkPath(name, true);
-      // Match the world's canonical Store layout. Reject renamed archives
-      // before allocating media, including SIQ files disguised as .vrc.zip.
+      const header = directory.subarray(pos - base), view = viewOf(header);
+      const u16 = at => view.getUint16(at, true);
+      const u32 = at => view.getUint32(at, true);
+      if (u32(0) !== 0x02014b50) damaged(file.name);
+      const flags = u16(8), method = u16(10), crc = u32(16);
+      const packed = u32(20), size = u32(24), n = u16(28);
+      const local = u32(42), next = pos + 46 + n + u16(30) + u16(32);
+      if (!n || next > end) damaged(file.name);
+      const nameBytes = header.subarray(46, 46 + n);
+      let name;
+      try { name = names.decode(nameBytes); }
+      catch { fileError(new TextDecoder().decode(nameBytes),
+        'Сохраните имя файла в UTF-8 и заново создайте пак.', 'Save the filename in UTF-8 and rebuild the pack.'); }
+      const folder = fromSiq && /[\\/]$/.test(name);
+      checkPath(folder ? name.slice(0, -1) : name, fromSiq);
+      if (flags & ~0x080e || ![0, 8].includes(method) || u16(34) || (u16(40) & 0xf000) === 0xa000 ||
+          size === 0xffffffff || packed === 0xffffffff || local === 0xffffffff) {
+        fileError(name, 'Сохраните как ZIP32 без пароля и ссылок, Store или Deflate.',
+          'Use unencrypted Store or Deflate ZIP32 without symlinks.');
+      }
+      if (entries.has(name)) fileError(name, 'Повтор имени. Переименуйте один из файлов.',
+        'Duplicate filename. Rename one of the files.');
+      if ((folder && size) || local + 30 + n > start) damaged(name);
+      const bytes = await bytesOf(file.slice(local, local + 30 + n)), localHeader = viewOf(bytes);
+      if (localHeader.getUint32(0, true) !== 0x04034b50 || flags !== localHeader.getUint16(6, true) ||
+          method !== localHeader.getUint16(8, true) || n !== localHeader.getUint16(26, true) ||
+          nameBytes.some((b, j) => bytes[30 + j] !== b)) damaged(name);
+      const extra = localHeader.getUint16(28, true), offset = local + 30 + n + extra;
+      if (offset + packed > start || (!method && packed !== size)) damaged(name);
+      if (!(flags & 8) && (crc !== localHeader.getUint32(14, true) ||
+          packed !== localHeader.getUint32(18, true) || size !== localHeader.getUint32(22, true))) damaged(name);
       if (!fromSiq) {
         if (count < 2 || (i === 0 && name !== fastName) || (i === 1 && name !== 'pack.json')) unsupported();
-        if (flags !== 0x800 || method !== 0 || !size || local !== expectedOffset ||
-            u16(pos + 30) || u16(pos + 32) || u16(local + 28) ||
+        if (flags !== 0x800 || method !== 0 || !size || local !== expectedOffset || u16(30) || u16(32) || extra ||
             (i === 0 && size > 8192) || (i === 1 && size > MiB) ||
-            (i > 1 && !name.endsWith('.raw') && !/\.wav$/i.test(name))) invalid();
+            (i > 1 && !name.endsWith('.raw') && !/\.wav$/i.test(name))) damaged(name);
         expectedOffset = offset + size;
       }
-      if (entries.has(name) || (name.endsWith('/') && size)) invalid();
-      for (const entry of entries.values()) {
-        if (local < entry.end && entry.local < offset + packed) invalid();
-      }
-      entries.set(name, { local, offset, end: offset + packed, size, method, crc });
+      entries.set(name, {name, local, offset, end: offset + packed, size, method, crc, folder});
       pos = next;
     }
-    if (pos !== end) invalid();
-    if (fromSiq && (!entries.has('content.xml') || entries.has('pack.json') || entries.has(fastName))) unsupported();
-    if (!fromSiq && expectedOffset !== start) invalid();
-    const files = new Map();
-    for (const [name, entry] of entries) {
-      const compressed = data.subarray(entry.offset, entry.end);
-      const raw = entry.method ? await inflate(compressed, entry.size) : compressed;
-      if (crc32(raw) !== entry.crc) fail('Ошибка CRC файла ' + name, 'CRC mismatch in ' + name);
-      if (!name.endsWith('/')) files.set(name, new Blob([raw]));
+    if (pos !== end || (!fromSiq && expectedOffset !== start)) damaged(file.name);
+    let previousEnd = 0;
+    for (const entry of [...entries.values()].sort((a, b) => a.local - b.local)) {
+      if (entry.local < previousEnd) damaged(entry.name);
+      previousEnd = entry.end;
+      if (entry.folder) entries.delete(entry.name);
     }
+    return entries;
+  }
+
+  async function extractEntry(file, entry, remaining = Infinity) {
+    const {name, offset, end, method, size, crc} = entry;
+    if (size > 16 * MiB) fileError(name,
+      'Файл больше 16 МиБ после распаковки. Уменьшите его размер или замените файл.',
+      'File exceeds 16 MiB after extraction. Reduce its size or replace it.');
+    if (size > remaining) fileError(name,
+      'С этим файлом данные превысят 64 МиБ после распаковки. Уменьшите вложения или разделите пак.',
+      'Referenced files exceed 64 MiB after extraction. Reduce the media size or split the pack.');
+    const source = file.slice(offset, end);
+    const data = method ? await inflate(source, size, name) : await bytesOf(source);
+    if (crc32(data) !== crc) fileError(name,
+      'Ошибка CRC. Скачайте пак заново или создайте новую копию.',
+      'CRC mismatch. Download the pack again or export a fresh copy.');
+    return new Blob([data]);
+  }
+
+  // The SIQ parser resolves references from content.xml. Only unique referenced
+  // entries count toward the expansion budget. The caller caches converted media.
+  function siqFiles(file, entries) {
+    if (entries.has('pack.json') || entries.has(fastName)) unsupported();
+    if (!entries.has('content.xml')) fileError(file.name, 'Добавьте content.xml в корень архива SIQ.',
+      'Put content.xml at the root of the SIQ archive.');
+    let remaining = 64 * MiB;
+    return {
+      keys: () => entries.keys(),
+      has: name => entries.has(name),
+      async get(name) {
+        const entry = entries.get(name);
+        if (!entry) return;
+        if (name === 'content.xml' && entry.size > 2 * MiB) fileError(name,
+          'Размер больше 2 МиБ. Разделите пак на несколько частей.', 'File exceeds 2 MiB. Split the pack into smaller parts.');
+        const data = await extractEntry(file, entry, remaining);
+        remaining -= data.size;
+        return data;
+      }
+    };
+  }
+
+  async function unzip(file, fromSiq) {
+    const entries = await zipEntries(file, fromSiq);
+    if (fromSiq) return siqFiles(file, entries);
+    const files = new Map();
+    for (const [name, entry] of entries) files.set(name, await extractEntry(file, entry));
     return files;
   }
 
@@ -466,7 +571,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
       directory.push(header(name, crc, file.size, offset));
       parts.push(local, file);
       offset += local.length + file.size;
-      if (offset > 32 * MiB) limit();
+      if (offset > worldZipLimit) limit();
     }
     const tail = new DataView(new ArrayBuffer(22));
     tail.setUint32(0, 0x06054b50, true);
@@ -475,7 +580,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
     tail.setUint32(12, directory.reduce((sum, d) => sum + d.length, 0), true);
     tail.setUint32(16, offset, true);
     const result = new Blob([...parts, ...directory, tail], { type: 'application/zip' });
-    if (result.size > 32 * MiB) limit();
+    if (result.size > worldZipLimit) limit();
     return result;
   }
 
@@ -651,14 +756,22 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
   }
 
   async function prepare(file, kind, name = '') {
-    if (!file || !file.size) fail('Пустой файл ' + name, 'Empty file ' + name);
-    if (file.size > 16 * MiB) limit();
+    try { return await prepareMedia(file, kind); }
+    catch (error) {
+      if (!name) throw error;
+      throw new Error(mediaLabel(name) + ' · ' + error.message);
+    }
+  }
+  async function prepareMedia(file, kind) {
+    if (!file || !file.size) fail('Файл пуст. Выберите другую копию.', 'This file is empty. Choose another copy.');
+    if (file.size > 16 * MiB) fail('Уменьшите файл до 16 МиБ.', 'Reduce the file to 16 MiB or less.');
     if (!['audio', 'image'].includes(kind)) fail('Неизвестный тип файла.', 'Unknown media kind.');
     const cached = prepared.get(file);
     if (cached && cached.kind === kind) return { blob: file, extension: cached.extension };
     const bytes = await bytesOf(file);
     const media = kind === 'audio' ? await audio(file, bytes) : await picture(file, bytes);
-    if (media.blob.size > 16 * MiB) limit();
+    if (media.blob.size > 16 * MiB) fail('После преобразования файл больше 16 МиБ. Уменьшите его.',
+      'The converted file exceeds 16 MiB. Reduce its size.');
     prepared.set(media.blob, { ...media, kind });
     return { blob: media.blob, extension: media.extension };
   }
@@ -671,7 +784,26 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
   const validId = id => typeof id === 'string' && /^[a-z0-9._-]{1,64}$/i.test(id);
   const invalidPack = () => fail('Некорректная структура пака.', 'Invalid pack structure.');
   const maxQuestions = () => fail('Максимум 16 раундов, 128 тем и 512 вопросов.', 'Up to 16 rounds, 128 themes and 512 questions.');
-  const siqKey = name => unescapePath(name).replaceAll('\\', '/').toLowerCase();
+  const siqKey = name => name.split(/[\\/]/).map(part => part.trim()).join('/').normalize('NFC').toLowerCase();
+  function findMedia(keys, folder, reference) {
+    const lookup = name => {
+      const key = siqKey(name);
+      return keys.get(key.startsWith(folder) ? key : folder + key);
+    };
+    // XML can use an OPC path or a plain filename containing literal percent signs.
+    const literal = lookup(reference);
+    if (!reference.includes('%')) return literal;
+    let decoded;
+    try { decoded = lookup(unescapePath(reference)); }
+    catch { return literal; }
+    if (literal === undefined) return decoded;
+    return decoded === undefined || decoded === literal ? literal : null;
+  }
+  function mediaLabel(name) {
+    let label = name;
+    try { label = unescapePath(name); } catch { /* Show the original spelling. */ }
+    return fileLabel(label);
+  }
   const questionTypes = new Map([
     ['', 'standard'], ['simple', 'standard'], ['withButton', 'standard'],
     ['sponsored', 'noRisk'], ['noRisk', 'noRisk'], ['auction', 'stake'], ['stake', 'stake'],
@@ -734,35 +866,54 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
       minimum: 0, maximum: 0, step: 0, selectionMode: 'exceptCurrent', publicPrice: kind === 'secretPublicPrice'
     };
     const prompt = [], reveal = [], notes = [], answers = [];
-    function unavailable(hidden, label) {
+    function unavailable(hidden, label, reason) {
       const hint = hidden
         ? say('Вложение в ответе недоступно', 'Answer attachment unavailable')
         : say('Вложение недоступно. Проведите вручную или пропустите.', 'Attachment unavailable. Play manually or skip.');
       (hidden ? notes : prompt).push('[' + hint + ']');
-      warn((hidden ? 'Пропущено вложение ответа' : 'Недоступное или лишнее вложение') + ' · ' + label,
-        (hidden ? 'Skipped answer attachment' : 'Unsupported, missing or extra attachment') + ' · ' + label);
+      warnings.push(id + ' · ' + mediaLabel(label) + ' · ' + reason);
     }
     function part(item, hidden) {
       const type = attr(item, 'type').toLowerCase(), value = text(item);
       const ref = flag(attr(item, 'isRef'));
       if (['', 'say', 'text'].includes(type)) {
-        if (ref) unavailable(hidden, 'text');
+        if (ref) unavailable(hidden, value, msg('Вставьте текст напрямую вместо ссылки.', 'Paste the text directly instead of linking a file.'));
         else if (value) (hidden ? reveal : prompt).push(value);
         return;
       }
       const media = type === 'image' ? 'image' : ['voice', 'audio'].includes(type) ? 'audio' : null;
       const legacy = value.startsWith('@');
-      if (hidden || !media || q[media] || !(ref || legacy) || value.length > 720) {
-        unavailable(hidden, type);
+      const reference = legacy && !ref ? value.slice(1) : value;
+      if (hidden) {
+        unavailable(true, reference || type, msg('Вложение ответа пропущено. Опишите его текстом.',
+          'Skipped answer attachment. Describe it in the answer text.'));
         return;
       }
-      let key;
-      try { key = siqKey(legacy ? value.slice(1) : value); }
-      catch { unavailable(false, type); return; }
+      if (!media) {
+        unavailable(false, reference || type, msg(`Тип «${type}» не поддерживается. Замените вложение картинкой, звуком или текстом.`,
+          `Unsupported media type “${type}”. Replace it with an image, audio clip or text.`));
+        return;
+      }
+      if (q[media]) {
+        unavailable(false, reference || type, msg('Лишнее вложение. Оставьте в условии не более одной картинки и одной аудиозаписи.',
+          'Extra attachment. Keep at most one image and one audio clip per question.'));
+        return;
+      }
+      if (!(ref || legacy)) {
+        unavailable(false, reference || type, msg('Внешние ссылки не поддерживаются. Вложите файл в SIQ.',
+          'External media links are unsupported. Embed the file in the SIQ.'));
+        return;
+      }
       const folder = media === 'image' ? 'images/' : 'audio/';
-      const path = keys.get(key.startsWith(folder) ? key : folder + key);
-      if (path) q[media] = path;
-      else unavailable(false, type);
+      let path = findMedia(keys, folder, reference);
+      if (path === undefined && ref && legacy) path = findMedia(keys, folder, value.slice(1));
+      if (path === null) {
+        unavailable(false, reference, msg('Несколько файлов совпали по имени. Переименуйте их и обновите ссылки.',
+          'Multiple files match. Give them distinct names and update the references.'));
+      } else if (!path) {
+        unavailable(false, reference, msg('Файл не найден. Вложите его в SIQ или исправьте ссылку в content.xml.',
+          'File not found. Embed it in the SIQ or fix the reference in content.xml.'));
+      } else q[media] = path;
     }
     function items(param, hidden) {
       for (const item of children(param, 'item')) part(item, hidden);
@@ -883,7 +1034,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
     }
     const keys = new Map();
     for (const path of entries.keys()) {
-      const key = siqKey(path);
+      const key = siqKey(unescapePath(path));
       keys.set(key, keys.has(key) ? null : path); // Never guess between ambiguous OPC names.
     }
     const lang = attr(root, 'language').toLowerCase();
@@ -1033,7 +1184,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
       }
       const {raw, w, h} = file;
       if (!(raw instanceof Blob) || !fits(w,h) || ![3,4].includes(raw.size / (w*h))) badPicture();
-      const preview = await editablePicture(await bytesOf(raw), w, h);
+      const preview = editablePicture(await bytesOf(raw), w, h);
       const extension = /\.png$/i.test(path) ? 'png' : 'jpg';
       prepared.set(preview, {raw, w, h, kind:'image', extension, work:12*w*h+65536});
       files.set(path, preview);
@@ -1072,28 +1223,37 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
       for (const kind of ['image', 'audio']) {
         const path = q[kind];
         if (path === undefined) continue;
-        if (typeof path !== 'string') invalidPack();
-        checkPath(path);
+        // Only use original, validated directory entries resolved by siqQuestion.
+        if (!entries.has(path)) invalidPack();
         const key = kind + ':' + path;
         if (!converted.has(key)) {
+          // Archive integrity failures stop the import. Unsupported codecs only skip this attachment.
+          const source = await entries.get(path);
+          const label = q.id + ' · ' + mediaLabel(path) + ' · ';
           let media;
-          try { media = await prepare(entries.get(path), kind, path); }
+          try { media = await prepare(source, kind); }
           catch (error) {
-            warnings.push(path + ' · ' + error.message);
+            const hint = kind === 'image'
+              ? msg('Замените картинку на JPG или PNG.', 'Replace the image with a JPEG or PNG.')
+              : msg('Замените запись на PCM WAV до 60 секунд.', 'Replace the clip with a PCM WAV of up to 60 seconds.');
+            warnings.push(label + error.message + ' ' + hint);
             converted.set(key, null);
           }
           if (media) {
             const { blob, extension } = media;
             total += blob.size;
-            if (total > 64 * MiB) limit();
+            if (total > 64 * MiB) {
+              throw new Error(label + msg('После преобразования вложения занимают больше 64 МиБ. Сократите записи или разделите пак по раундам.',
+                'Converted media exceeds the 64 MiB draft limit. Shorten audio clips or split the pack by round.'));
+            }
             let output = path;
-            if (!correctExtension(output, extension) || (kind === 'image' && enc.encode(path).length > 236)) {
+            const storedName = kind === 'image' ? path + '.raw' : path;
+            if (!correctExtension(output, extension) || !validVrcPath(storedName)) {
               do { output = 'media/' + kind + '-' + next++ + '.' + extension; }
               while (entries.has(output) || files.has(output));
             }
-            if (prepared.get(blob).converted || output !== path) {
-              warnings.push(path + ' · ' + msg('подготовлено как ', 'prepared as ') + extension.toUpperCase());
-            }
+            if (output !== path) warnings.push(label + msg('Сохранено как ', 'Saved as ') + output);
+            else if (prepared.get(blob).converted) warnings.push(label + msg('Подготовлено как ', 'Prepared as ') + extension.toUpperCase());
             files.set(output, blob);
             converted.set(key, output);
           }
@@ -1116,7 +1276,13 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
     const entries = await unzip(file, fromSiq);
     const warnings = [];
     if (fromSiq) {
-      const pack = siq(await bytesOf(entries.get('content.xml')), entries, warnings);
+      const content = await entries.get('content.xml');
+      let pack;
+      try { pack = siq(await bytesOf(content), entries, warnings); }
+      catch (error) {
+        throw new Error('content.xml · ' + error.message + msg(' Исправьте данные и заново сохраните SIQ в редакторе SIGame.',
+          ' Correct the data and save the SIQ again in the SIGame editor.'));
+      }
       const files = await siqMedia(pack, entries, warnings);
       return { pack, files, warnings };
     }
@@ -1182,6 +1348,20 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
   async function fastPlan(pack, files) {
     const entries = await collect(pack, files);
     if (entries.size > 127) fail('В VRChat ZIP можно добавить до 126 вложений.', 'VRChat ZIP allows up to 126 attachments.');
+    const plan = planArchive(entries);
+    if (plan.over) {
+      fail('Мир не загрузит .vrc.zip больше 32 МиБ. Сократите записи или разделите пак по раундам.',
+        'The world cannot load a .vrc.zip over 32 MiB. Shorten audio clips or split the pack by round.');
+    }
+    return plan;
+  }
+
+  // Drafts already contain converted media. Estimate with the same ZIP layout, without decoding it again.
+  function estimateArchive(jsonSize, files) {
+    return planArchive([['pack.json', {size: jsonSize}], ...files]);
+  }
+
+  function planArchive(entries) {
     const rows = [];
     const overhead = path => 76 + 2 * enc.encode(path).length;
     let headers = 22 + overhead(fastName);
@@ -1217,17 +1397,19 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
       }
       return {rows, size:size + indexSize, indexSize, pictures, resized, peak};
     }
+    const fits = plan => plan.size <= worldZipLimit && plan.peak <= pictureBudget / 2;
     let lo = 1, hi = 1048576;
-    if (fit(lo).size > 32 * MiB) {
-      fail('Текст и звук не оставляют места в 32 МиБ. Сократите записи.', 'Text and audio leave no room in 32 MiB. Shorten the recordings.');
+    let plan = fit(hi);
+    const originalSize = plan.size;
+    if (plan.pictures && !fits(plan)) {
+      while (lo < hi) {
+        const mid = Math.ceil((lo + hi) / 2);
+        if (fits(fit(mid))) lo = mid;
+        else hi = mid - 1;
+      }
+      plan = fit(lo);
     }
-    while (lo < hi) {
-      const mid = Math.ceil((lo + hi) / 2);
-      const trial = fit(mid);
-      if (trial.size <= 32 * MiB && trial.peak <= pictureBudget / 2) lo = mid;
-      else hi = mid - 1;
-    }
-    return fit(lo);
+    return {...plan, originalSize, limit: worldZipLimit, over: plan.size > worldZipLimit};
   }
 
   async function rawPixels({file, info, w, h, channels, size}) {
@@ -1269,7 +1451,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
   }
 
   // PNG previews let the browser display the stored pixels without a JPEG encode.
-  async function editablePicture(data, w, h) {
+  function editablePicture(data, w, h) {
     const canvas = document.createElement('canvas');
     canvas.width = w; canvas.height = h;
     try {
@@ -1285,9 +1467,13 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
         }
       }
       ctx.putImageData(image,0,0);
-      const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      if (!png) badPicture();
-      return png;
+      // Chromium can wait a full second per toBlob in a throttled tab. Encode one
+      // bounded preview at a time and yield at the next asynchronous raw file read.
+      const base64 = canvas.toDataURL('image/png').split(',')[1];
+      if (!base64) badPicture();
+      const png = Uint8Array.fromBase64 ? Uint8Array.fromBase64(base64) :
+        Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+      return new Blob([png], {type: 'image/png'});
     } finally { canvas.width = canvas.height = 0; }
   }
   async function openFast(entries, pack) {
@@ -1328,7 +1514,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
     return output;
   }
 
-  window.PackIO = Object.freeze({ read, fastPlan, writeFast, prepare, pictureUsage, draftFiles, restorePictures, optimizePictures,
+  window.PackIO = Object.freeze({ read, fastPlan, estimateArchive, writeFast, prepare, pictureUsage, draftFiles, restorePictures, optimizePictures,
     isPictureWarning: text => pictureLimit.includes(text) });
 })();
 </script>
@@ -1515,14 +1701,16 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
     });
     path = [];
     if (themes > 128 || questions > 512) problem('Максимум 128 тем и 512 вопросов', 'Up to 128 themes and 512 questions');
-    if (used.size > 126) problem('В паке больше 126 вложений', 'More than 126 attachments');
+    if (used.size > 126) problem(`Вложений — ${used.size}, максимум 126. Удалите лишние или разделите пак по раундам.`,
+      `${used.size} attachments exceed the limit of 126. Remove some or split the pack by round.`);
     const jsonSize = encode(JSON.stringify(p));
     if (jsonSize > 1048576) problem('Описание пака больше 1 МиБ', 'Manifest exceeds 1 MiB');
     if (bytes + jsonSize > 64*1048576) problem('Черновик больше 64 МиБ', 'Draft size exceeds 64 MiB');
-    return {errors, used, themes, questions, images, audio, bytes, translated, fields};
+    return {errors, used, themes, questions, images, audio, bytes, jsonSize, translated, fields};
   }
   window.Studio = {types, uid, secret, question, theme, round, blank, inspect, structure};
-})();</script>
+})();
+</script>
 <script>(() => {
 'use strict';
 const $ = s => document.querySelector(s);
@@ -1584,16 +1772,16 @@ function notify(text) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('visible'), 4000);
 }
-function report(err) {
+function report(err,title=t('Не удалось выполнить действие','Something went wrong')) {
   if (p && PackIO.isPictureWarning(err.message)) return issues();
   console.error(err);
-  show(t('Не удалось выполнить действие','Something went wrong'), `<p>${esc(err.message || err)}</p>`);
+  show(title, `<p>${esc(err.message || err)}</p>`);
 }
-async function busy(label, task) {
+async function busy(label, task, errorTitle) {
   if (!$('#busy').hidden) return;
   $('#busy span').textContent = label;
   $('#busy').hidden=false;
-  try { await task(); } catch(err) { report(err); } finally { $('#busy').hidden=true; }
+  try { await task(); } catch(err) { report(err,errorTitle); } finally { $('#busy').hidden=true; }
 }
 function release() {
   urls.forEach(url=>URL.revokeObjectURL(url)); urls.clear();
@@ -1684,8 +1872,12 @@ function start(data, key = null) {
   // Picture warnings depend on the current draft, including after undo.
   warningList=(data.warnings || []).filter(w=>!PackIO.isPictureWarning(w)); draftId=key || Studio.uid();
   undo=[]; redo=[]; revision++; editingKey='';
-  autosave(); render();
-  if ((warningList.length && !key) || PackIO.pictureUsage(activeFiles()).over) issues();
+  autosave();
+  const check=render();
+  if (check.usage.over || check.plan?.over ||
+      (!key && data.warnings && (warningList.length || check.info.errors.length || largeDownload(check.plan)))) {
+    issues(check);
+  }
 }
 async function openFile(file) {
   if(!file)return;
@@ -1696,12 +1888,12 @@ async function openFile(file) {
       if(draftState==='failed' && !confirm(t('Текущий пак не сохранён. Открыть другой?', 'The current pack is unsaved. Open another?')))return;
     }
     start(result);
-  });
+  },t('Не удалось открыть пак','Could not open the pack'));
 }
 function header() {
-  const title=t('Своя игра','Jeopardy');
+  const title='Jeopardy';
   document.title= (p ? tr(p.title) : t('Редактор паков', 'Pack editor')) + ' · ' + title;
-  const logo=`<button class="brand" data-action="home" title="${t('Мои паки','My packs')}"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxwYXRoIGZpbGw9IiM3OWVjYzIiIGQ9Ik01IDNoMzBhMyAzIDAgMCAxIDMgM3YyMWEzIDMgMCAwIDEtMyAzSDIxTDEwIDM4di04SDVhMyAzIDAgMCAxLTMtM1Y2YTMgMyAwIDAgMSAzLTNaIi8+CjxwYXRoIGZpbGw9IiMwYjFiMjAiIGQ9Ik0xOSA3Yy01IDAtOCAzLTggN2g1cTAtMyAzLTN0MyAyYzAgMy01IDItNSA3aDVjMC0yIDUtMiA1LTcgMC00LTMtNi04LTZabS0yIDE1aDV2NGgtNXoiLz4KPC9zdmc+" alt=""><b>${title}</b></button>`;
+  const logo=`<button class="brand" data-action="home" title="${t('Мои паки','My packs')}"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAyOCIgZmlsbD0iIzgyZWFjYiI+CiAgPHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIvPgogIDxyZWN0IHg9IjEyIiB5PSIyIiB3aWR0aD0iOCIgaGVpZ2h0PSI5IiByeD0iMS41Ii8+CiAgPHJlY3QgeD0iMjMiIHk9IjIiIHdpZHRoPSI4IiBoZWlnaHQ9IjkiIHJ4PSIxLjUiLz4KICA8cmVjdCB4PSIxIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIgZmlsbD0iI2ZmY2U4MCIvPgogIDxyZWN0IHg9IjIzIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIvPgo8L3N2Zz4K" alt=""><b>${title}</b></button>`;
   const options=btn('language',lang.toUpperCase(),'globe','bare lang',false,t('Switch to English','Переключить на русский'))+ib('help','info',t('Справка','Help'));
   bar.innerHTML=p ? `${logo}<i class="divide"></i>
     <div class="doc-title"><button class="bare" data-action="settings"><b>${esc(tr(p.title))}</b>${ico('edit')}</button><small id="save-state"></small></div>
@@ -1725,6 +1917,7 @@ function landing() {
         <div class="file-icon">${ico('open')}</div>
         <h2>${t('Открыть пак','Open a pack')}</h2>
         <p>${t('Перетащите сюда .siq или .vrc.zip','Drop a .siq or .vrc.zip file here')}</p>
+        <small>${t('SIQ до 256 МиБ · .vrc.zip до 32 МиБ','SIQ up to 256 MiB · .vrc.zip up to 32 MiB')}</small>
         ${btn('open',t('Выбрать файл','Choose a file'),'','secondary')}
       </section>
       <section class="example">
@@ -1819,8 +2012,49 @@ function side() {
       ${field('comment',t('Заметка для ведущего','Host note'),txt(q.comment),{area:2,placeholder:t('Пояснение или критерии зачёта','Explanation or judging criteria')})}
     </div>`;
 }
-function mib(bytes) {
-  return (bytes/1048576).toLocaleString(lang==='ru'?'ru-RU':'en-US',{maximumFractionDigits:1,roundingMode:'ceil'});
+function mib(bytes,digits=1) {
+  return (bytes/1048576).toLocaleString(lang==='ru'?'ru-RU':'en-US',{maximumFractionDigits:digits,roundingMode:'ceil'});
+}
+function checkDraft() {
+  const active=activeFiles();
+  const info=Studio.inspect(p,active,t);
+  const plan=info.errors.length ? null : PackIO.estimateArchive(info.jsonSize,active);
+  return {info,plan,usage:PackIO.pictureUsage(active)};
+}
+// A warning at 90% leaves time to trim a large pack. Only the byte limit blocks export.
+const nearLimit=plan=>plan.size>=plan.limit*0.9;
+function largeDownload(plan) {
+  return plan && (plan.originalSize>plan.limit || nearLimit(plan));
+}
+function sizeWarning(plan) {
+  if (!largeDownload(plan)) return '';
+  const size=bytes=>mib(bytes,2)+t(' МиБ',' MiB');
+  const lines=[];
+  let title;
+  if (plan.over) {
+    title=t('Мир не загрузит этот пак','This pack won’t load in the world');
+    lines.push(t(`Минимальный размер .vrc.zip с этими вложениями — ${size(plan.size)}. Лимит мира — ${size(plan.limit)}.`,
+      `These attachments need at least ${size(plan.size)} in the .vrc.zip. This world accepts up to ${size(plan.limit)}.`));
+    lines.push(t('Сократите аудиозаписи или разделите пак по раундам.',
+      'Shorten audio clips or split the pack by round.'));
+  } else {
+    title=t('Большой пак','Large pack');
+    if (plan.originalSize>100_000_000) {
+      lines.push(t(`Без уменьшения картинок файл займёт ${size(plan.originalSize)} и превысит лимит загрузки VRChat в 100 МБ. После уменьшения он займёт ${size(plan.size)} из ${size(plan.limit)}, допустимых в этом мире.`,
+        `Without resizing, the file would be ${size(plan.originalSize)}, over VRChat’s 100 MB download limit. The resized copy fits at ${size(plan.size)} of this world’s ${size(plan.limit)} limit.`));
+    } else if (plan.originalSize>plan.limit) {
+      lines.push(t(`Редактор уменьшит картинки. Размер файла снизится с ${size(plan.originalSize)} до ${size(plan.size)} при лимите мира ${size(plan.limit)}.`,
+        `Resizing images reduces the file from ${size(plan.originalSize)} to ${size(plan.size)}, within the world’s ${size(plan.limit)} limit.`));
+    }
+    if (nearLimit(plan)) {
+      if (plan.originalSize<=plan.limit) lines.push(t(`Размер .vrc.zip — ${size(plan.size)} из ${size(plan.limit)}.`,
+        `The .vrc.zip uses ${size(plan.size)} of the world’s ${size(plan.limit)} limit.`));
+      lines.push(t('При медленном соединении игроки могут не успеть загрузить пак за 180 секунд. Проверьте загрузку до игры.',
+        'Players on slow connections may hit the 180-second download timeout. Test the pack before playing.'));
+    }
+  }
+  return `<section class="size-warning ${plan.over?'blocked':''}" role="${plan.over?'alert':'status'}">
+    ${ico('warn')}<div><strong>${title}</strong>${lines.map(line=>'<p>'+line+'</p>').join('')}</div></section>`;
 }
 function pictureMeter(usage) {
   const label=t('Картинки','Images')+' · '+usage.count;
@@ -1832,10 +2066,11 @@ function pictureMeter(usage) {
 }
 function status() {
   if(!p||!$('#health'))return;
-  const usage=PackIO.pictureUsage(activeFiles());
+  const check=checkDraft(), {info,usage,plan}=check;
   $('.picture-tools').hidden=!usage.count;
   $('#picture-usage').innerHTML=usage.count?pictureMeter(usage):'';
-  const info=Studio.inspect(p,files,t), n=info.errors.length+Number(usage.over), warnings=warningList.length;
+  const n=info.errors.length+(plan?.over?1:0);
+  const warnings=warningList.length+Number(usage.over)+(!plan?.over&&largeDownload(plan)?1:0);
   const el=$('#health');
   el.classList.toggle('bad',!!n);el.classList.toggle('caution',!n&&!!warnings);
   el.innerHTML=ico(n||warnings?'warn':'checkCircle')+(n?t('Ошибки · ','Errors · ')+n:warnings?t('Замечания · ','Warnings · ')+warnings:t('Проверено','Validated'));
@@ -1846,6 +2081,7 @@ function status() {
   $('[data-action="redo"]').disabled=!redo.length;
   const errors=new Set(info.errors.filter(e=>e.path[0]===sel[0]&&e.path.length===3).map(e=>'select:'+e.path.slice(1).join(':')));
   for(const tile of app.querySelectorAll('.tile'))tile.classList.toggle('invalid',errors.has(tile.dataset.action));
+  return check;
 }
 function render(reset=false) {
   const capture = el => el ? [el.scrollLeft,el.scrollTop] : [0,0];
@@ -1855,10 +2091,11 @@ function render(reset=false) {
   release(); header();
   if(!p) { landing();return; }
   app.innerHTML=`${nav()}<div class="work">${board()}</div><aside>${side()}</aside>`;
-  status();
+  const check=status();
   $('.scroller').scrollTo(...scroll);
   $('nav').scrollTo(...navScroll);
   if(!reset)$('.props').scrollTo(...pos);
+  return check;
 }
 
 function show(title,html,action='',confirmLabel='',wide=false) {
@@ -1909,8 +2146,8 @@ function manage(level,i) {
     ${btn('delete:'+level,t('Удалить','Delete'),'delete','danger-soft',arr.length===1)}
     </div>`,'rename:'+level);
 }
-function issues() {
-  const {errors:list, translated, fields}=Studio.inspect(p,files,t);
+function issues({info,usage,plan}=checkDraft()) {
+  const {errors:list, translated, fields}=info;
   const progress=translated>0 && translated<fields ?
     '<p class="warning">'+t('В мире пока доступен только основной язык. Переведите названия, вопросы, ответы и заметки. Готово полей ',
       'Only the main language is available in the world. Translate names, questions, answers and notes. Fields translated ')+translated+' / '+fields+'</p>':'';
@@ -1921,17 +2158,18 @@ function issues() {
   });
   const warnings=warningList.length?`<h3>${t('Адаптация при импорте','Changes during import')}</h3>
     ${warningList.map(w=>`<p class="warning">${esc(w)}</p>`).join('')}`:'';
-  const usage=PackIO.pictureUsage(activeFiles());
-  if (usage.over) {
-    const note=t('Мир загружает все картинки в память заранее. Редактор уменьшит крупные изображения во всех раундах и сохранит пропорции. Изменения можно отменить одним действием.',
-      'The world loads all images into memory in advance. The editor will resize large images in every round, keeping their proportions. You can undo this in one step.');
+  const notice=sizeWarning(plan);
+  if (usage.over && !list.length && !plan?.over) {
+    const note=t('При скачивании редактор уменьшит картинки в игровом файле. «Оптимизировать все» уменьшит их и в черновике. Это можно отменить.',
+      'The editor resizes images in the download automatically. Optimize all also resizes them in your draft. You can undo this.');
     const other=rows.join('')+progress+warnings;
     const details=other?`<details class="more-issues"><summary>${t('Другие замечания','Other issues')}</summary>${other}</details>`:'';
     show(t('Картинкам нужно больше 64 МиБ','Images need more than 64 MiB'),
-      pictureMeter(usage)+'<p>'+note+'</p>'+details,'optimize',t('Оптимизировать все','Optimize all'));
+      pictureMeter(usage)+'<p>'+note+'</p>'+notice+details,'optimize',t('Оптимизировать все','Optimize all'));
     return;
   }
-  show(t('Проверка пака','Pack check'),(rows.join('')||`<div class="valid">${ico('checkCircle')}${t('Вопросы заполнены. Можно скачать .vrc.zip.','Questions are ready. Download the .vrc.zip to play.')}</div>`)+progress+warnings);
+  const result=notice+rows.join('')||`<div class="valid">${ico('checkCircle')}${t('Вопросы заполнены. Можно скачать .vrc.zip.','Questions are ready. Download the .vrc.zip to play.')}</div>`;
+  show(t('Проверка пака','Pack check'),result+progress+warnings);
 }
 function preview() {
   const q=Q(), host=previewRole==='host';
@@ -1949,14 +2187,15 @@ function preview() {
 function help() {
   show(t('Как это работает','Quick guide'),`<div class="help">
     <h3>01 · ${t('Создайте или откройте пак','Create or open a pack')}</h3>
-    <p>${t('Откройте .vrc.zip или .siq из SIGame. Оригинал останется без изменений. Проверьте предупреждения об адаптации сценариев и медиа.','Open a .vrc.zip or a .siq file from SIGame. The original file stays intact. Review any warnings about imported scripts and media.')}</p>
+    <p>${t('Откройте .vrc.zip или .siq из SIGame. Редактор принимает SIQ до 256 МиБ и 1024 записей. Он распаковывает только описание пака и нужные для вопросов вложения. Оригинал останется без изменений.',
+      'Open a .vrc.zip or a SIGame .siq up to 256 MiB with up to 1,024 entries. The editor reads only the pack description and media used by questions. Your original stays intact.')}</p>
     <h3>02 · ${t('Заполните сетку','Fill in the board')}</h3>
     <p>${t('Нажмите на ячейку, чтобы изменить вопрос, или на название темы для её настройки. Перетаскивайте раунды, темы и вопросы. Для перевода переключайте RU и EN рядом с номером вопроса. В финале на каждую тему приходится один вопрос.','Select a cell to edit it or click a theme name to change it. Drag rounds, themes or questions to move them. Switch RU and EN beside the question number to translate. The final has one question per theme.')}</p>
     <h3>03 · ${t('Проверьте и скачайте пак','Check and download')}</h3>
     <p>${t('Внизу сетки откройте проверку. В паке может быть до 16 раундов, 128 тем, 512 вопросов и 126 вложений. Максимальная длительность аудио — 60 секунд.',
       'Check the status below the grid. A pack can contain up to 16 rounds, 128 themes, 512 questions and 126 attachments. Each audio clip can be up to 60 seconds long.')}</p>
-    <p>${t('Нажмите «Скачать .vrc.zip». Редактор покажет размер файла и сколько картинок нужно уменьшить, чтобы уложиться в лимит 32 МиБ и доступную память. Картинки в черновике не изменятся. Чтобы продолжить работу на другом устройстве, откройте там скачанный файл.',
-      'Choose Download .vrc.zip to check the file size and how many images will be resized to fit 32 MiB and the memory budget. Your draft keeps the original images. To continue editing on another device, open the downloaded file there.')}</p>
+    <p>${t('VRChat допускает загрузку до 100 МБ за один запрос. В этом мире лимит для .vrc.zip составляет 32 МиБ. При скачивании редактор уменьшит картинки в игровой копии. Если она всё равно слишком велика, сократите аудиозаписи или разделите пак по раундам.',
+      'VRChat allows 100 MB per download. This world accepts .vrc.zip files up to 32 MiB. The editor resizes images in the play copy. If it still won’t fit, shorten audio clips or split the pack by round.')}</p>
     <h3>04 · ${t('Загрузите в мир','Play in VRChat')}</h3>
     <p>${t('Разместите файл .vrc.zip по прямой HTTPS-ссылке без авторизации. На пульте ведущего откройте «Загрузить пак» и вставьте ссылку. Редактор не публикует ваши файлы.',
       'Host the .vrc.zip at a direct public HTTPS address. On the host console, select Load pack and paste the link. The editor never publishes your files.')}</p></div>`);
@@ -2083,8 +2322,9 @@ async function attach(file,kind){
     if(!p||target!==Q())return;
     const name=kind+'s/'+Studio.uid()+'.'+result.extension;
     mark();files.set(name,result.blob);target[kind]=name;
-    files=activeFiles();render();
-    if(kind==='image' && PackIO.pictureUsage(files).over)issues();
+    files=activeFiles();
+    const check=render();
+    if(check.plan?.over || (kind==='image' && check.usage.over)) issues(check);
   });
 }
 async function optimize() {
@@ -2106,16 +2346,18 @@ async function optimize() {
   });
 }
 async function prepareDownload() {
-  if(Studio.inspect(p,files,t).errors.length){issues();return;}
+  const check=checkDraft();
+  if(check.info.errors.length || check.plan?.over){issues(check);return;}
   await busy(t('Расчёт размера…','Estimating size…'),async()=>{
     const plan=await PackIO.fastPlan(p,activeFiles());
     const note=plan.resized ? t('Будет уменьшено картинок · ','Images to resize · ')+plan.resized+' / '+plan.pictures :
       t('Все картинки сохранят исходное разрешение.','All images keep their original resolution.');
-    const warnings=warningList.length?'<p class="warning">'+t('В копию попадут изменения, внесённые при импорте. Замечаний · ',
-      'The play copy includes changes made during import. Warnings · ')+warningList.length+'</p>':'';
+    const warnings=warningList.length?'<p class="warning">'+t(`Изменения при импорте (${warningList.length}) войдут в игровую копию.`,
+      `The play copy includes ${warningList.length} changes from import.`)+'</p>':'';
     show(t('Пак для VRChat','Pack for VRChat'),
-      '<div class="fast-summary"><b>'+mib(plan.size)+t(' МиБ из 32',' of 32 MiB')+'</b><small>.vrc.zip</small>'+
-      '<progress max="33554432" value="'+plan.size+'"></progress><p>'+note+'</p></div>'+
+      '<div class="fast-summary"><b>'+mib(plan.size,2)+t(' МиБ из 32',' of 32 MiB')+'</b><small>.vrc.zip</small>'+
+      '<progress max="'+plan.limit+'" value="'+plan.size+'" aria-label="'+t('Размер пака','Pack size')+'"></progress><p>'+note+'</p></div>'+
+      sizeWarning(plan)+
       '<p>'+t('Скачанный файл можно открыть здесь для редактирования. В черновике сохранятся исходные картинки.',
         'Open the downloaded file here to edit it again. Your draft keeps the original images.')+'</p>'+
       '<p>'+t('Для игры разместите файл по прямой HTTPS-ссылке без авторизации. Вставьте её в «Загрузить пак» на пульте ведущего.',
