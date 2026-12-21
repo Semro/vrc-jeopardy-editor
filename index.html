@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZfeBnBdKNUc0stoDKTao4CzN7A1etmEpZyQHBuwQHcA=' 'sha256-HZFW2X7c6YkNnBEVzrUKPKaf3bCE2QAGoEBZuSxNznA=' 'sha256-OkEbVSyNZVVnPY7qBgkD0XDcXg8IaSMSnXs/eW6Rjgs=' 'sha256-UL+2L8nPOcQmSbzgRnVYJrVHhz1nII5rIfVrLzBp9Qs='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L4ua6f0IhglYhQcdzYnllmRGBNY5lXruR4TYrioBvd8=' 'sha256-HZFW2X7c6YkNnBEVzrUKPKaf3bCE2QAGoEBZuSxNznA=' 'sha256-OkEbVSyNZVVnPY7qBgkD0XDcXg8IaSMSnXs/eW6Rjgs=' 'sha256-ls309V+5uONxRahM1vKldn4SaXq8t+Js7NWMuZviV/0='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Jeopardy · Pack editor</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAyOCIgZmlsbD0iIzgyZWFjYiI+CiAgPHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIvPgogIDxyZWN0IHg9IjEyIiB5PSIyIiB3aWR0aD0iOCIgaGVpZ2h0PSI5IiByeD0iMS41Ii8+CiAgPHJlY3QgeD0iMjMiIHk9IjIiIHdpZHRoPSI4IiBoZWlnaHQ9IjkiIHJ4PSIxLjUiLz4KICA8cmVjdCB4PSIxIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIgZmlsbD0iI2ZmY2U4MCIvPgogIDxyZWN0IHg9IjIzIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOSIgcng9IjEuNSIvPgo8L3N2Zz4K">
   <style>*{box-sizing:border-box}
@@ -185,9 +185,6 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
 .modal-foot{justify-content:end;border-top:1px solid var(--line);border-bottom:0}
 .modal-body p,.modal-body h3,.modal-body button,.modal-body small{overflow-wrap:anywhere;white-space:pre-wrap}
 .modal-body .warning{font-size:14px}
-.switch.export-options{width:100%;align-items:stretch}
-.switch.export-options button{flex:1;min-height:36px;padding:6px;font-size:14px}
-.export-options [aria-pressed="true"]{background:#384054;color:white}
 .fast-summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:11px;padding:16px;border-radius:11px;background:#1a302d;color:var(--mint)}
 .fast-summary progress,.fast-summary p{grid-column:1/-1;width:100%}
 .fast-summary progress{height:6px;accent-color:var(--mint)}
@@ -310,7 +307,6 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
   const draftLimit = 128 * MiB;
   // Reserve the other half of the world's 192 MiB for the previously accepted pack.
   const pictureBudget = 96 * MiB;
-  const compactLimit = 32 * MiB; // World v35 and earlier, for both ZIP and picture memory.
   const vrcPathBytes = 240;
   const enc = new TextEncoder();
   const utf8 = new TextDecoder('utf-8', { fatal: true });
@@ -1355,10 +1351,10 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
 
   // Budget the actual ZIP headers, index, WAVs and manifest before resizing.
   // A common pixel cap preserves smaller pictures at their original resolution.
-  async function fastPlan(pack, files, compact = false) {
+  async function fastPlan(pack, files) {
     const entries = await collect(pack, files);
     if (entries.size > 127) fail('В VRChat ZIP можно добавить до 126 вложений.', 'VRChat ZIP allows up to 126 attachments.');
-    const plan = planArchive(entries, compact);
+    const plan = planArchive(entries);
     if (plan.over) {
       const max = plan.limit / MiB;
       fail(`Размер .vrc.zip превысит ${max} МиБ. Сократите записи или разделите пак по раундам.`,
@@ -1368,13 +1364,11 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
   }
 
   // Drafts already contain converted media. Estimate with the same ZIP layout, without decoding it again.
-  function estimateArchive(jsonSize, files, compact = false) {
-    return planArchive([['pack.json', {size: jsonSize}], ...files], compact);
+  function estimateArchive(jsonSize, files) {
+    return planArchive([['pack.json', {size: jsonSize}], ...files]);
   }
 
-  function planArchive(entries, compact) {
-    const limit = compact ? compactLimit : worldZipLimit;
-    const memory = compact ? compactLimit : pictureBudget;
+  function planArchive(entries) {
     const rows = [];
     const overhead = path => 76 + 2 * enc.encode(path).length;
     let headers = 22 + overhead(fastName);
@@ -1408,9 +1402,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
       }
       return {rows, size:size + indexSize, indexSize, pictures, resized, peak};
     }
-    const fits = plan => plan.size <= limit && plan.peak <= memory;
-    // Shrinking images cannot fix an oversized manifest and soundtrack.
-    const canCompact = fit(1).size <= compactLimit;
+    const fits = plan => plan.size <= worldZipLimit && plan.peak <= pictureBudget;
     let lo = 1, hi = 1048576;
     let plan = fit(hi);
     const originalSize = plan.size;
@@ -1422,8 +1414,7 @@ dialog::backdrop{background:#070912bb;backdrop-filter:blur(4px)}
       }
       plan = fit(lo);
     }
-    const needsCompact = plan.size > compactLimit || plan.peak > compactLimit;
-    return {...plan, originalSize, limit, over: !fits(plan), compact, needsCompact, canCompact};
+    return {...plan, originalSize, limit:worldZipLimit, over: !fits(plan)};
   }
 
   async function rawPixels({file, info, w, h, channels, size}) {
@@ -2038,8 +2029,9 @@ function checkDraft() {
 }
 // A warning at 90% leaves time to trim a large pack. Only the byte limit blocks export.
 const nearLimit=plan=>plan.size>=plan.limit*0.9;
+const warnQuest=plan=>plan.size>64*1048576;
 function largeDownload(plan) {
-  return plan && (plan.needsCompact || plan.originalSize>plan.limit || nearLimit(plan));
+  return plan && (warnQuest(plan) || plan.originalSize>plan.limit || nearLimit(plan));
 }
 function sizeWarning(plan,hasSummary=false) {
   if (!largeDownload(plan)) return '';
@@ -2054,14 +2046,7 @@ function sizeWarning(plan,hasSummary=false) {
       'Shorten audio clips or split the pack by round.'));
   } else {
     title=t('Большой пак','Large pack');
-    if (plan.needsCompact) {
-      lines.push(plan.canCompact ?
-        t('Для мира v35 и более ранних версий выберите «До 32 МиБ» при скачивании.',
-          'For world v35 and earlier, choose “Up to 32 MiB” when downloading.') :
-        t('Мир v35 и более ранние версии принимают до 32 МиБ. Сократите записи или разделите пак по раундам.',
-          'World v35 and earlier accept up to 32 MiB. Shorten the audio or split the pack by round.'));
-    }
-    if (plan.size>64*1048576) {
+    if (warnQuest(plan)) {
       lines.push(t('Для паков больше 64 МиБ на Quest может не хватить памяти. Проверьте загрузку на шлеме.',
         'Packs over 64 MiB may exceed available memory on Quest. Test on a headset before playing.'));
     }
@@ -2221,8 +2206,8 @@ function help() {
     <h3>03 · ${t('Проверьте и скачайте пак','Check and download')}</h3>
     <p>${t('Внизу сетки откройте проверку. В паке может быть до 16 раундов, 128 тем, 512 вопросов и 126 вложений. Максимальная длительность аудио — 60 секунд.',
       'Check the status below the grid. A pack can contain up to 16 rounds, 128 themes, 512 questions and 126 attachments. Each audio clip can be up to 60 seconds long.')}</p>
-    <p>${t('VRChat допускает загрузку до 100 МБ за запрос. Редактор создаёт .vrc.zip до 90 МиБ. Для мира v35 и более ранних версий выберите 32 МиБ, если редактор предложит выбор. Он уменьшит картинки в игровой копии. Если она всё равно слишком велика, сократите записи или разделите пак по раундам.',
-      'VRChat allows 100 MB per download. The editor exports up to 90 MiB. For world v35 and earlier, choose 32 MiB if offered. The editor resizes images in the play copy. If it still won’t fit, shorten audio clips or split the pack by round.')}</p>
+    <p>${t('Готовый .vrc.zip может занимать до 90 МиБ. Если нужно, редактор уменьшит картинки в игровой копии. Если файл всё равно слишком большой, сократите записи или разделите пак по раундам.',
+      'A .vrc.zip can be up to 90 MiB. The editor resizes images in the play copy if needed. If the file is still too large, shorten audio clips or split the pack by round.')}</p>
     <h3>04 · ${t('Загрузите в мир','Play in VRChat')}</h3>
     <p>${t('Разместите файл .vrc.zip по прямой HTTPS-ссылке без авторизации. На пульте ведущего откройте «Загрузить пак» и вставьте ссылку. Редактор не публикует ваши файлы.',
       'Host the .vrc.zip at a direct public HTTPS address. On the host console, select Load pack and paste the link. The editor never publishes your files.')}</p></div>`);
@@ -2372,24 +2357,16 @@ async function optimize() {
       mib(before.peak)+' → '+mib(result.usage.peak)+t(' МиБ',' MiB'));
   });
 }
-function exportOptions(plan) {
-  if (!plan.compact && !(plan.needsCompact && plan.canCompact)) return '';
-  return `<div class="switch export-options" role="group" aria-label="${t('Лимит игровой копии','Play copy limit')}">
-    <button type="button" data-action="export:full" aria-pressed="${!plan.compact}">${t('До 90 МиБ','Up to 90 MiB')}</button>
-    <button type="button" data-action="export:compact" aria-pressed="${plan.compact}">${t('До 32 МиБ · v35','Up to 32 MiB · v35')}</button>
-  </div>`;
-}
-async function prepareDownload(compact=false) {
+async function prepareDownload() {
   const check=checkDraft();
   if(check.info.errors.length || check.plan?.over){issues(check);return;}
   await busy(t('Расчёт размера…','Estimating size…'),async()=>{
-    const plan=await PackIO.fastPlan(p,activeFiles(),compact);
+    const plan=await PackIO.fastPlan(p,activeFiles());
     const note=plan.resized ? t('Будет уменьшено картинок · ','Images to resize · ')+plan.resized+' / '+plan.pictures :
       t('Все картинки сохранят исходное разрешение.','All images keep their original resolution.');
     const warnings=warningList.length?'<p class="warning">'+t(`Изменения при импорте (${warningList.length}) войдут в игровую копию.`,
       `The play copy includes ${warningList.length} changes from import.`)+'</p>':'';
     show(t('Пак для VRChat','Pack for VRChat'),
-      exportOptions(plan)+
       '<div class="fast-summary"><b>'+mib(plan.size,2)+t(' МиБ из ',' of ')+mib(plan.limit)+t('',' MiB')+'</b><small>.vrc.zip</small>'+
       '<progress max="'+plan.limit+'" value="'+plan.size+'" aria-label="'+t('Размер пака','Pack size')+'"></progress><p>'+note+'</p></div>'+
       sizeWarning(plan,true)+
@@ -2397,19 +2374,19 @@ async function prepareDownload(compact=false) {
         'Open the downloaded file here to edit it again. Your draft keeps the original images.')+'</p>'+
       '<p>'+t('Для игры разместите файл по прямой HTTPS-ссылке без авторизации. Вставьте её в «Загрузить пак» на пульте ведущего.',
         'For play, host the file at a direct public HTTPS address. Select Load pack on the host console and paste the link.')+'</p>'+warnings,
-      compact?'download:compact':'download',t('Скачать .vrc.zip','Download .vrc.zip'));
+      'download',t('Скачать .vrc.zip','Download .vrc.zip'));
   });
 }
-async function download(compact) {
+async function download() {
   const label=t('Подготовка для VRChat','Preparing for VRChat');
   await busy(label,async()=>{
-    const blob=await PackIO.writeFast(await PackIO.fastPlan(p,activeFiles(),compact),(done,total)=>{
+    const blob=await PackIO.writeFast(await PackIO.fastPlan(p,activeFiles()),(done,total)=>{
       $('#busy span').textContent=label+' · '+done+' / '+total;
     });
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
     const name=tr(p.title,p.fallback).trim().replace(/[\\/:*?"<>|]/g,'-').slice(0,100)||p.id;
-    a.download=name+(compact?'-32MiB':'')+'.vrc.zip';
+    a.download=name+'.vrc.zip';
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),60000);
     await saveNow();
@@ -2437,10 +2414,10 @@ async function action(key) {
     }
     case 'removeDraft':show(t('Удалить черновик?','Delete draft?'),`<p>${esc(tr(drafts.find(d=>d.key===n)?.title,lang))}</p>`,'deleteDraft:'+n,t('Удалить','Delete'));break;
     case 'help':help();break;
-    case 'export':await prepareDownload(n==='compact');break;
+    case 'export':await prepareDownload();break;
     case 'confirm':
       if(modalAction==='optimize')await optimize();
-      else if(modalAction.startsWith('download')){modal.close();await download(modalAction==='download:compact');}
+      else if(modalAction==='download'){modal.close();await download();}
       else apply();
       break;
     case 'optimize':await optimize();break;
